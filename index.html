@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AqarMatch AI — AI-Powered Real Estate Matching Platform for Egypt</title>
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1c2740;
+      --border: #26334d;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-gold: #d4af37;
+      --accent-gold-soft: rgba(212, 175, 55, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-blue: #38bdf8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --radius: 14px;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #131d35 0%, var(--bg-primary) 55%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .demo-banner {
+      background: rgba(212, 175, 55, 0.12);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      color: #fde68a;
+      text-align: center;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-gold), #f59e0b);
+      color: #090d16;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text-primary); text-decoration: none; }
+
+    .hero {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--accent-gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--accent-gold); }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.06rem;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), #eab308);
+      color: #090d16;
+    }
+    .btn-primary:hover { filter: brightness(1.07); text-decoration: none; }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover { background: var(--bg-card-hover); text-decoration: none; }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      margin-bottom: 16px;
+    }
+    .metric-list {
+      display: grid;
+      gap: 14px;
+    }
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .metric-item span:first-child { color: var(--text-secondary); }
+    .metric-item strong { color: var(--text-primary); }
+
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+    .section-header h2 {
+      font-size: 1.95rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .section-header p { color: var(--text-secondary); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+    .card p { color: var(--text-secondary); font-size: 0.94rem; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .tag-gold { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .tag-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .tag-blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
+
+    .demo-shell {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .tab-bar {
+      display: flex;
+      background: #0d1322;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.02); }
+    .tab-btn.active {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.06);
+    }
+    .tab-panel { display: none; padding: 28px; }
+    .tab-panel.active { display: block; }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .buyer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); }
+    input, select {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-size: 0.93rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent-gold); }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .prop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .prop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .prop-title { font-size: 1.08rem; font-weight: 700; margin-top: 2px; }
+    .prop-area { color: var(--accent-blue); font-size: 0.85rem; font-weight: 600; }
+    .badges-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .demo-chip {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      white-space: nowrap;
+    }
+    .match-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+    .prop-price {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+    .prop-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .spec-pill {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    .alert-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #d1fae5;
+      display: none;
+    }
+    .alert-box.visible { display: block; }
+
+    .email-preview {
+      background: #0b101d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .arch-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .arch-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .dl-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .dl-info h4 { font-size: 0.98rem; margin-bottom: 4px; }
+    .dl-info p { font-size: 0.84rem; color: var(--text-secondary); }
+
+    footer {
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .filter-grid { grid-template-columns: repeat(3, 1fr); }
+      .buyer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .arch-flow { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .filter-grid, .buyer-grid, .property-grid, .download-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    DEMONSTRATION ENVIRONMENT — Fictional sample property listings for offline testing &amp; GitHub Pages showcase. No real customer data is stored or transmitted.
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">AM</div>
+        <span>AqarMatch AI</span>
+      </div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Interactive Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#downloads">Download Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Egypt Real Estate Intelligence &bull; EGP Market</div>
+          <h1>Precision Property Matching for <span>Egypt's Growth Corridors</span></h1>
+          <p>
+            AqarMatch AI combines a zero-backend GitHub Pages frontend with modular n8n workflows and Google Gemini models to match buyers across New Cairo, Sheikh Zayed, 6th of October, and the New Capital.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">Launch Offline Demo</a>
+            <a href="#downloads" class="btn btn-secondary">Download Blueprints</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Configured Blueprint Specs</h3>
+          <div class="metric-list">
+            <div class="metric-item">
+              <span>Target Areas</span>
+              <strong>4 Egyptian Hubs</strong>
+            </div>
+            <div class="metric-item">
+              <span>AI Engine</span>
+              <strong>Gemini Chat &amp; Embeddings</strong>
+            </div>
+            <div class="metric-item">
+              <span>Automation Runtime</span>
+              <strong>n8n (3 Workflows)</strong>
+            </div>
+            <div class="metric-item">
+              <span>Database &amp; Keys</span>
+              <strong>User-Owned / BYOC</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="container">
+        <div class="section-header">
+          <h2>Platform Overview</h2>
+          <p>Built for brokers, property advisors, and real estate teams in Egypt who need clean automation without vendor lock-in.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag tag-gold">Hybrid Listing Intake</span>
+            <h3>Authorized Multi-Source Ingestion</h3>
+            <p>Ingest structured listings from Google Sheets/CSV feeds, agent submission forms, and authorized partner feeds with EGP normalization and deduplication.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-blue">Gemini Semantic Layer</span>
+            <h3>Embeddings &amp; Conversational Advisor</h3>
+            <p>Generate Gemini embeddings, evaluate cash vs. installment options, and power an explainable AI advisor agent inside n8n.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-emerald">Full Data Sovereignty</span>
+            <h3>Bring Your Own Database &amp; Keys</h3>
+            <p>No hardcoded credentials or forced schemas. Connect your own PostgreSQL, Supabase, Qdrant, or Pinecone instance to documented n8n integration nodes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Offline Demo</h2>
+          <p>Test property filtering, buyer lead simulation, and automated email previews locally in your browser.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" data-tab="search-tab" role="tab">1. Property Search</button>
+            <button class="tab-btn" data-tab="buyer-tab" role="tab">2. Buyer Registration</button>
+            <button class="tab-btn" data-tab="email-tab" role="tab">3. Email Matching Preview</button>
+          </div>
+
+          <div id="search-tab" class="tab-panel active">
+            <div class="filter-grid">
+              <div class="form-group">
+                <label for="filter-query">Keyword Search</label>
+                <input type="text" id="filter-query" placeholder="e.g. Gardenia, Villa..." />
+              </div>
+              <div class="form-group">
+                <label for="filter-area">Target Area</label>
+                <select id="filter-area">
+                  <option value="ALL">All Target Areas</option>
+                  <option value="New Cairo">New Cairo</option>
+                  <option value="Sheikh Zayed">Sheikh Zayed</option>
+                  <option value="6th of October">6th of October</option>
+                  <option value="New Capital">New Capital</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="filter-type">Property Type</label>
+                <select id="filter-type">
+                  <option value="ALL">All Types</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="Duplex">Duplex</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Townhouse">Townhouse</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="filter-budget">Max Budget (EGP)</label>
+                <input type="number" id="filter-budget" value="10000000" min="500000" step="250000" />
+              </div>
+              <div class="form-group">
+                <label for="filter-bedrooms">Bedrooms</label>
+                <select id="filter-bedrooms">
+                  <option value="ALL">Any Bedrooms</option>
+                  <option value="2">2 Bedrooms</option>
+                  <option value="3">3 Bedrooms</option>
+                  <option value="4">4 Bedrooms</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="results-meta">
+              <span id="results-count">Showing 8 fictional demonstration properties</span>
+              <button type="button" class="btn btn-secondary" id="reset-filters-btn" style="padding: 7px 14px; font-size: 0.84rem;">Reset Filters</button>
+            </div>
+
+            <div id="property-results" class="property-grid"></div>
+          </div>
+
+          <div id="buyer-tab" class="tab-panel">
+            <form id="buyer-form">
+              <div class="buyer-grid">
+                <div class="form-group">
+                  <label for="buyer-name">Buyer Full Name (Demo)</label>
+                  <input type="text" id="buyer-name" placeholder="e.g. Tariq Mansour" required />
+                </div>
+                <div class="form-group">
+                  <label for="buyer-email">Email Address (Local Simulation)</label>
+                  <input type="email" id="buyer-email" placeholder="e.g. tariq.demo@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="buyer-area">Preferred Area</label>
+                  <select id="buyer-area">
+                    <option value="New Cairo">New Cairo</option>
+                    <option value="Sheikh Zayed">Sheikh Zayed</option>
+                    <option value="6th of October">6th of October</option>
+                    <option value="New Capital">New Capital</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="buyer-type">Preferred Property Type</label>
+                  <select id="buyer-type">
+                    <option value="ALL">Any Type</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Duplex">Duplex</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Townhouse">Townhouse</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="buyer-budget">Max Budget (EGP)</label>
+                  <input type="number" id="buyer-budget" value="5000000" min="500000" step="250000" required />
+                </div>
+                <div class="form-group">
+                  <label for="buyer-bedrooms">Minimum Bedrooms</label>
+                  <select id="buyer-bedrooms">
+                    <option value="2">2+ Bedrooms</option>
+                    <option value="3" selected>3+ Bedrooms</option>
+                    <option value="4">4+ Bedrooms</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="buyer-payment">Payment Preference</label>
+                  <select id="buyer-payment">
+                    <option value="ALL">Cash or Installments</option>
+                    <option value="installments">Installments</option>
+                    <option value="cash">Cash</option>
+                  </select>
+                </div>
+                <div class="form-group" style="justify-content: flex-end;">
+                  <button type="submit" class="btn btn-primary">Simulate Registration</button>
+                </div>
+              </div>
+            </form>
+            <div id="buyer-confirmation" class="alert-box"></div>
+          </div>
+
+          <div id="email-tab" class="tab-panel">
+            <div class="buyer-grid">
+              <div class="form-group">
+                <label for="email-recipient">Recipient Name</label>
+                <input type="text" id="email-recipient" value="Nadia El-Sayed (Demo)" />
+              </div>
+              <div class="form-group">
+                <label for="email-area">Target Area</label>
+                <select id="email-area">
+                  <option value="New Cairo">New Cairo</option>
+                  <option value="Sheikh Zayed">Sheikh Zayed</option>
+                  <option value="6th of October">6th of October</option>
+                  <option value="New Capital">New Capital</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="email-budget">Max Budget (EGP)</label>
+                <input type="number" id="email-budget" value="6000000" min="500000" step="250000" />
+              </div>
+              <div class="form-group" style="justify-content: flex-end; gap: 8px; flex-direction: row; align-items: flex-end;">
+                <button type="button" id="generate-email-btn" class="btn btn-primary" style="flex: 1;">Generate</button>
+                <button type="button" id="copy-email-btn" class="btn btn-secondary">Copy</button>
+              </div>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+              Preview only — no email is dispatched over the network.
+            </p>
+            <div id="email-preview-output" class="email-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <h2>System Architecture</h2>
+          <p>Four-stage pipeline separating GitHub Pages static UI, n8n workflow orchestration, Gemini inference, and your database.</p>
+        </div>
+        <div class="arch-flow">
+          <div class="arch-step">
+            <div class="arch-num">STAGE 01 &bull; INGESTION</div>
+            <h3>WF01 Daily Pipeline</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">
+              Collects structured feeds &amp; agent submissions, validates EGP pricing, deduplicates records, and prepares Gemini embeddings.
+            </p>
+          </div>
+          <div class="arch-step">
+            <div class="arch-num">STAGE 02 &bull; STORAGE</div>
+            <h3>User-Managed Database</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">
+              Placeholder nodes mark where you attach your own relational or vector store (PostgreSQL, Supabase, Qdrant, or Pinecone).
+            </p>
+          </div>
+          <div class="arch-step">
+            <div class="arch-num">STAGE 03 &bull; BUYER INTAKE</div>
+            <h3>WF02 Buyer Webhook</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">
+              Handles <code>POST /webhook/aqarmatch/buyer-registration</code>, normalizes buyer criteria, and runs matching logic.
+            </p>
+          </div>
+          <div class="arch-step">
+            <div class="arch-num">STAGE 04 &bull; AI ADVISOR</div>
+            <h3>WF03 Gemini Chat Agent</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">
+              Exposes <code>POST /webhook/aqarmatch/chat</code> connecting a Gemini Chat Model with a Property Search Tool.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Download Center</h2>
+          <p>Repository blueprints, sample offline JSON listings, and documentation files.</p>
+        </div>
+        <div class="download-grid">
+          <div class="dl-item">
+            <div class="dl-info">
+              <h4>WF01_Daily_Pipeline.json</h4>
+              <p>Daily ingestion, EGP normalization, deduplication, and Gemini embeddings.</p>
+            </div>
+            <a href="workflows/WF01_Daily_Pipeline.json" download class="btn btn-secondary">Download JSON</a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <h4>WF02_Buyer_Form.json</h4>
+              <p>Buyer registration webhook endpoint, validation, and matching hook.</p>
+            </div>
+            <a href="workflows/WF02_Buyer_Form.json" download class="btn btn-secondary">Download JSON</a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <h4>WF03_Chat_Agent.json</h4>
+              <p>Conversational AI Agent with Gemini Chat Model and Property Search Tool.</p>
+            </div>
+            <a href="workflows/WF03_Chat_Agent.json" download class="btn btn-secondary">Download JSON</a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <h4>sample-properties.json</h4>
+              <p>8 fictional sample listings across New Cairo, Sheikh Zayed, 6th of October &amp; New Capital.</p>
+            </div>
+            <a href="demo/sample-properties.json" download class="btn btn-secondary">Download JSON</a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <h4>SETUP_GUIDE.md</h4>
+              <p>GitHub Pages hosting, n8n import, Gemini credentials, and database setup.</p>
+            </div>
+            <a href="docs/SETUP_GUIDE.md" download class="btn btn-secondary">Download MD</a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <h4>WORKFLOW_GUIDE.md</h4>
+              <p>Node-by-node workflow reference, sample payloads, and architecture notes.</p>
+            </div>
+            <a href="docs/WORKFLOW_GUIDE.md" download class="btn btn-secondary">Download MD</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      AqarMatch AI &bull; Engineered by Eng. Mostafa Elgabry &bull; Fictional Demo Data Only
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_LISTINGS = [
+      { id: "DEMO-NC-001", title: "Gardenia Heights Residence", area: "New Cairo", property_type: "Apartment", price_egp: 4650000, bedrooms: 3, area_sqm: 165, payment_plan: "installments" },
+      { id: "DEMO-NC-002", title: "Lake View Boutique", area: "New Cairo", property_type: "Duplex", price_egp: 5900000, bedrooms: 3, area_sqm: 190, payment_plan: "installments" },
+      { id: "DEMO-SZ-003", title: "Westown Residences", area: "Sheikh Zayed", property_type: "Apartment", price_egp: 3850000, bedrooms: 2, area_sqm: 142, payment_plan: "cash" },
+      { id: "DEMO-SZ-004", title: "Zayed Dunes Villa", area: "Sheikh Zayed", property_type: "Villa", price_egp: 8900000, bedrooms: 4, area_sqm: 280, payment_plan: "installments" },
+      { id: "DEMO-6O-005", title: "O West Gardens", area: "6th of October", property_type: "Townhouse", price_egp: 6200000, bedrooms: 3, area_sqm: 210, payment_plan: "installments" },
+      { id: "DEMO-AC-006", title: "New Garden City", area: "New Capital", property_type: "Apartment", price_egp: 3150000, bedrooms: 2, area_sqm: 125, payment_plan: "installments" },
+      { id: "DEMO-AC-007", title: "Celia Residence", area: "New Capital", property_type: "Apartment", price_egp: 4400000, bedrooms: 3, area_sqm: 155, payment_plan: "cash" },
+      { id: "DEMO-6O-008", title: "Palm Parks", area: "6th of October", property_type: "Apartment", price_egp: 2750000, bedrooms: 2, area_sqm: 118, payment_plan: "cash" }
+    ];
+
+    let listings = [...FALLBACK_LISTINGS];
+
+    function formatEGP(amount) {
+      return "EGP " + Number(amount).toLocaleString("en-US");
+    }
+
+    function computeMatchScore(item, maxBudget, bedrooms) {
+      let score = 80;
+      if (maxBudget > 0 && item.price_egp <= maxBudget * 0.85) score += 10;
+      if (bedrooms !== "ALL" && Number(item.bedrooms) === Number(bedrooms)) score += 10;
+      return Math.min(99, score);
+    }
+
+    function renderProperties() {
+      const query = document.getElementById("filter-query").value.trim().toLowerCase();
+      const area = document.getElementById("filter-area").value;
+      const type = document.getElementById("filter-type").value;
+      const maxBudget = Number(document.getElementById("filter-budget").value) || Infinity;
+      const bedrooms = document.getElementById("filter-bedrooms").value;
+
+      const filtered = listings.filter((item) => {
+        if (query && !`${item.title} ${item.area} ${item.property_type}`.toLowerCase().includes(query)) return false;
+        if (area !== "ALL" && item.area !== area) return false;
+        if (type !== "ALL" && item.property_type !== type) return false;
+        if (item.price_egp > maxBudget) return false;
+        if (bedrooms !== "ALL" && Number(item.bedrooms) !== Number(bedrooms)) return false;
+        return true;
+      });
+
+      document.getElementById("results-count").textContent =
+        `Showing ${filtered.length} of ${listings.length} fictional demonstration properties`;
+
+      const container = document.getElementById("property-results");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--text-secondary);">No fictional demo listings match your filters. Try raising the maximum budget or resetting filters.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const matchScore = computeMatchScore(item, maxBudget, bedrooms);
+        return `
+          <article class="prop-card">
+            <div>
+              <div class="prop-top">
+                <div>
+                  <div class="prop-area">${item.area} &bull; ${item.property_type}</div>
+                  <div class="prop-title">${item.title}</div>
+                </div>
+                <div class="badges-row">
+                  <span class="match-chip">${matchScore}% Match</span>
+                  <span class="demo-chip">Fictional Demo</span>
+                </div>
+              </div>
+            </div>
+            <div class="prop-price">${formatEGP(item.price_egp)}</div>
+            <div class="prop-specs">
+              <span class="spec-pill">${item.bedrooms} Bedrooms</span>
+              <span class="spec-pill">${item.area_sqm} sqm</span>
+              <span class="spec-pill" style="text-transform: capitalize;">${item.payment_plan}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function generateEmailPreview() {
+      const recipient = document.getElementById("email-recipient").value.trim() || "Valued Buyer";
+      const area = document.getElementById("email-area").value;
+      const budget = Number(document.getElementById("email-budget").value) || 10000000;
+      const matches = listings.filter((l) => l.area === area && l.price_egp <= budget);
+
+      const lines = [
+        `Subject: [AqarMatch AI Demo] ${matches.length} Matching Properties in ${area} (Up to ${formatEGP(budget)})`,
+        `To: ${recipient} <offline-preview@example.com>`,
+        `Status: OFFLINE PREVIEW ONLY — NO EMAIL SENT`,
+        `----------------------------------------------------------------------`,
+        `Hello ${recipient},`,
+        ``,
+        `Based on your criteria (${area}, max budget ${formatEGP(budget)}), AqarMatch AI found ${matches.length} demonstration listing(s):`,
+        ``
+      ];
+
+      if (matches.length === 0) {
+        lines.push(`• No fictional demo units found under ${formatEGP(budget)} in ${area}. Try raising your budget.`);
+      } else {
+        matches.forEach((m, idx) => {
+          lines.push(
+            `${idx + 1}. ${m.title} (${m.property_type} — ${m.area})`,
+            `   • Price: ${formatEGP(m.price_egp)} (${m.payment_plan})`,
+            `   • Specs: ${m.bedrooms} Bedrooms | ${m.area_sqm} sqm`,
+            ``
+          );
+        });
+      }
+
+      lines.push(`----------------------------------------------------------------------`, `Disclaimer: Fictional sample listings generated locally for UI preview.`);
+      document.getElementById("email-preview-output").textContent = lines.join("
+");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    ["filter-query", "filter-area", "filter-type", "filter-budget", "filter-bedrooms"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderProperties);
+      document.getElementById(id).addEventListener("change", renderProperties);
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      document.getElementById("filter-query").value = "";
+      document.getElementById("filter-area").value = "ALL";
+      document.getElementById("filter-type").value = "ALL";
+      document.getElementById("filter-budget").value = "10000000";
+      document.getElementById("filter-bedrooms").value = "ALL";
+      renderProperties();
+    });
+
+    document.getElementById("buyer-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("buyer-name").value.trim();
+      const email = document.getElementById("buyer-email").value.trim();
+      const area = document.getElementById("buyer-area").value;
+      const type = document.getElementById("buyer-type").value;
+      const budget = Number(document.getElementById("buyer-budget").value);
+      const bedrooms = Number(document.getElementById("buyer-bedrooms").value);
+      const payment = document.getElementById("buyer-payment").value;
+
+      const matches = listings.filter((item) => {
+        if (item.area !== area) return false;
+        if (type !== "ALL" && item.property_type !== type) return false;
+        if (item.price_egp > budget) return false;
+        if (item.bedrooms < bedrooms) return false;
+        if (payment !== "ALL" && item.payment_plan !== payment) return false;
+        return true;
+      });
+
+      const box = document.getElementById("buyer-confirmation");
+      box.classList.add("visible");
+      box.innerHTML = `
+        <strong>Simulated Buyer Registration Confirmed (Offline Only)</strong><br/>
+        Reference ID: <code>SIM-${Date.now()}</code> &bull; Buyer: <strong>${name}</strong> (${email})<br/>
+        Target Criteria: <strong>${area}</strong> &bull; Max Budget: <strong>${formatEGP(budget)}</strong> &bull; Min Bedrooms: <strong>${bedrooms}</strong><br/>
+        Offline Match Engine Result: <strong>${matches.length}</strong> fictional demo listing(s) match your profile. No data was transmitted to any server.
+      `;
+    });
+
+    document.getElementById("generate-email-btn").addEventListener("click", generateEmailPreview);
+    document.getElementById("copy-email-btn").addEventListener("click", () => {
+      const text = document.getElementById("email-preview-output").textContent;
+      navigator.clipboard?.writeText(text);
+    });
+
+    fetch("demo/sample-properties.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.listings)) listings = data.listings;
+      })
+      .catch(() => {})
+      .finally(() => {
+        renderProperties();
+        generateEmailPreview();
+      });
+  </script>
+</body>
+</html>
