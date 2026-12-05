@@ -147,6 +147,49 @@ header {
 .stat-item b { display: block; font-size: 1.45rem; color: var(--gold-bright); font-weight: 900; }
 .stat-item span { font-size: 0.86rem; color: #B4CECA; }
 
+
+/* Mini City & Metro Visual Card */
+.city-scene {
+  background: linear-gradient(180deg, #0D4741 0%, #155E56 62%, #1B3B36 62%, #132C28 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  padding: 12px 14px 10px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.city-scene-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  color: #DCECE9;
+  font-weight: 700;
+}
+.city-scene-pill {
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--gold-bright);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.city-svg {
+  width: 100%;
+  height: 118px;
+  display: block;
+}
+.metro-pulse {
+  animation: metroBlink 2.2s infinite ease-in-out;
+}
+@keyframes metroBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
 /* Hero Agent Card Preview */
 .agent-showcase {
   background: rgba(255, 255, 255, 0.07);
@@ -351,6 +394,286 @@ section { padding: 84px 0; }
 }
 .mini-tool-btn:hover { background: var(--emerald); }
 
+
+/* =========================================================================
+   CREATIVE UPGRADE: DARAK INTERACTIVE ARCHITECTURAL BLUEPRINT & FAIR PRICE RADAR
+   ========================================================================= */
+.blueprint-stage {
+  background: linear-gradient(135deg, #072825 0%, #0D3F3A 55%, #12524B 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 26px;
+  padding: 26px;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 44px;
+  position: relative;
+  overflow: hidden;
+}
+.blueprint-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(212,175,55,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+.blueprint-inner { position: relative; z-index: 2; }
+.blueprint-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.blueprint-top h3 {
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+.blueprint-top p {
+  font-size: 0.92rem;
+  color: #CBE2DE;
+}
+.district-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.district-btn {
+  background: rgba(255,255,255,0.08);
+  color: #E3F0EE;
+  border: 1px solid rgba(212,175,55,0.28);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.district-btn:hover, .district-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--emerald);
+  border-color: var(--gold-bright);
+}
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: center;
+}
+.map-canvas-box {
+  background: rgba(6, 29, 27, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 20px;
+  padding: 16px;
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: #B9D6D1;
+}
+.map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot-gold { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-bright); display: inline-block; }
+.dot-green { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; display: inline-block; }
+.dot-cyan { width: 9px; height: 9px; border-radius: 50%; background: #38BDF8; display: inline-block; }
+
+.radar-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.radar-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.radar-title-row b { font-size: 1.05rem; color: #fff; }
+.radar-tag {
+  background: rgba(34,197,94,0.16);
+  color: #86EFAC;
+  border: 1px solid rgba(34,197,94,0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.meter-block { display: flex; flex-direction: column; gap: 5px; }
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: #DCECE9;
+}
+.meter-track {
+  height: 9px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  transition: width 0.35s ease;
+}
+.radar-insight {
+  background: rgba(255,255,255,0.08);
+  border-right: 3px solid var(--gold-bright);
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: #F0F7F6;
+  line-height: 1.55;
+}
+.radar-cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .blueprint-grid { grid-template-columns: 1fr; }
+}
+
+
+/* =========================================================================
+   CREATIVE UPGRADE #2: FAIR PRICE & INSTALLMENT CALCULATOR
+   ========================================================================= */
+.calc-stage {
+  background: #FFFFFF;
+  border: 1.5px solid #D9E4E1;
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  margin-top: 32px;
+}
+.calc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+.calc-header h3 {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+.calc-header p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.calc-pill {
+  background: #EEF7F5;
+  color: var(--emerald);
+  border: 1px solid #C6DFD9;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 26px;
+  align-items: start;
+}
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.calc-field label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--emerald);
+}
+.calc-field input, .calc-field select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--sand);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.calc-field input:focus, .calc-field select:focus {
+  border-color: var(--emerald);
+  background: #fff;
+}
+.calc-result-card {
+  background: linear-gradient(145deg, #09332F 0%, #0E4741 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 22px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.calc-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.calc-kpi {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px;
+}
+.calc-kpi span {
+  display: block;
+  font-size: 0.78rem;
+  color: #B9D6D1;
+  margin-bottom: 3px;
+}
+.calc-kpi b {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+}
+.verdict-banner {
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #DCFCE7;
+  line-height: 1.5;
+}
+@media (max-width: 960px) {
+  .calc-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .calc-inputs, .calc-kpis { grid-template-columns: 1fr; }
+}
+
 /* Listings Grid */
 .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
 .filter-btn {
@@ -460,6 +783,75 @@ footer b { color: #fff; }
 
       <!-- Live Agent Preview Card -->
       <div class="agent-showcase">
+        <div class="city-scene" aria-label="خريطة مبسطة لمدينة سكنية ومحطة مترو قريبة">
+          <div class="city-scene-top">
+            <span>🏙️ خريطة ذكية: حي سكني + خط مترو قريب</span>
+            <span class="city-scene-pill">🚇 5 دقايق للمترو</span>
+          </div>
+          <svg class="city-svg" viewBox="0 0 420 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Sky Stars / Glow -->
+            <circle cx="365" cy="20" r="14" fill="#F3C64F" fill-opacity="0.16"/>
+            <circle cx="365" cy="20" r="6" fill="#F3C64F" fill-opacity="0.65"/>
+
+            <!-- Background City Buildings -->
+            <rect x="24" y="34" width="38" height="44" rx="4" fill="#1D6B62" stroke="#7AC2B8" stroke-opacity="0.35"/>
+            <rect x="31" y="42" width="7" height="7" rx="1.5" fill="#F3C64F" fill-opacity="0.7"/>
+            <rect x="45" y="42" width="7" height="7" rx="1.5" fill="#DCECE9" fill-opacity="0.5"/>
+            <rect x="31" y="55" width="7" height="7" rx="1.5" fill="#DCECE9" fill-opacity="0.5"/>
+            <rect x="45" y="55" width="7" height="7" rx="1.5" fill="#F3C64F" fill-opacity="0.7"/>
+
+            <rect x="70" y="24" width="44" height="54" rx="4" fill="#175A53" stroke="#7AC2B8" stroke-opacity="0.35"/>
+            <rect x="78" y="33" width="8" height="8" rx="1.5" fill="#DCECE9" fill-opacity="0.55"/>
+            <rect x="94" y="33" width="8" height="8" rx="1.5" fill="#F3C64F" fill-opacity="0.75"/>
+            <rect x="78" y="48" width="8" height="8" rx="1.5" fill="#F3C64F" fill-opacity="0.75"/>
+            <rect x="94" y="48" width="8" height="8" rx="1.5" fill="#DCECE9" fill-opacity="0.55"/>
+
+            <!-- Featured Home / Apartment Building with Gold Highlight -->
+            <rect x="134" y="26" width="64" height="52" rx="6" fill="#FAF8F5" stroke="#D4AF37" stroke-width="2"/>
+            <!-- Pitched Roof -->
+            <path d="M128 29L166 10L204 29H128Z" fill="#D4AF37"/>
+            <!-- Home Windows & Door -->
+            <rect x="144" y="36" width="12" height="11" rx="2" fill="#0B3B36"/>
+            <rect x="176" y="36" width="12" height="11" rx="2" fill="#0B3B36"/>
+            <rect x="159" y="54" width="14" height="24" rx="3" fill="#1B7A6E"/>
+            <circle cx="170" cy="67" r="1.5" fill="#F3C64F"/>
+            <!-- Pin above home -->
+            <circle cx="166" cy="5" r="3.5" fill="#22C55E"/>
+
+            <!-- Trees around the neighborhood -->
+            <circle cx="122" cy="68" r="8" fill="#22C55E" fill-opacity="0.75"/>
+            <rect x="120.5" y="73" width="3" height="5" fill="#8B5A2B"/>
+            <circle cx="212" cy="69" r="8" fill="#22C55E" fill-opacity="0.75"/>
+            <rect x="210.5" y="74" width="3" height="5" fill="#8B5A2B"/>
+
+            <!-- More City Blocks on Right -->
+            <rect x="234" y="36" width="42" height="42" rx="4" fill="#1D6B62" stroke="#7AC2B8" stroke-opacity="0.35"/>
+            <rect x="242" y="45" width="8" height="8" rx="1.5" fill="#DCECE9" fill-opacity="0.5"/>
+            <rect x="258" y="45" width="8" height="8" rx="1.5" fill="#F3C64F" fill-opacity="0.7"/>
+
+            <!-- Metro Station Building -->
+            <rect x="292" y="32" width="96" height="46" rx="6" fill="#0B3B36" stroke="#F3C64F" stroke-width="1.5"/>
+            <rect x="304" y="22" width="72" height="12" rx="4" fill="#D4AF37"/>
+            <text x="340" y="31" text-anchor="middle" fill="#0B3B36" font-size="8.5" font-weight="900" font-family="Cairo, sans-serif">METRO · المترو</text>
+            <rect x="304" y="44" width="20" height="22" rx="3" fill="#1B7A6E"/>
+            <rect x="330" y="44" width="20" height="22" rx="3" fill="#1B7A6E"/>
+            <rect x="356" y="44" width="20" height="22" rx="3" fill="#1B7A6E"/>
+
+            <!-- Ground / Road & Metro Track -->
+            <rect x="0" y="78" width="420" height="40" fill="#112926"/>
+            <line x1="0" y1="88" x2="420" y2="88" stroke="#5A7D78" stroke-width="2" stroke-dasharray="8 6"/>
+            <!-- Metro Track Line with Connection to Home -->
+            <path d="M166 78V103H340V78" stroke="#F3C64F" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+            <!-- Metro Train Icon -->
+            <g class="metro-pulse">
+              <rect x="238" y="95" width="54" height="15" rx="5" fill="#F3C64F"/>
+              <rect x="244" y="99" width="9" height="6" rx="1.5" fill="#0B3B36"/>
+              <rect x="257" y="99" width="9" height="6" rx="1.5" fill="#0B3B36"/>
+              <rect x="270" y="99" width="9" height="6" rx="1.5" fill="#0B3B36"/>
+              <circle cx="285" cy="102" r="2.2" fill="#22C55E"/>
+            </g>
+          </svg>
+        </div>
         <div class="agent-profile">
           <div class="agent-avatar">🤵🏻<span class="online-dot"></span></div>
           <div class="agent-meta">
@@ -593,6 +985,203 @@ footer b { color: #fff; }
     </div>
   </section>
 
+
+  <!-- Creative Signature Feature: Interactive Urban Blueprint & Fair-Price Radar -->
+  <section style="padding: 56px 0 12px;">
+    <div class="wrap">
+      <div class="blueprint-stage" id="urban-blueprint">
+        <div class="blueprint-inner">
+          <div class="blueprint-top">
+            <div>
+              <h3>🧭 رادار الأحياء والمواصلات والعدالة السعرية (Interactive Urban Radar)</h3>
+              <p>اختار أي منطقة عشان تشوف المخطط البصري للحي، قربه من المترو والخدمات، ومؤشر السعر العادل للمتر قبل ما تبدأ شات مع دارك.</p>
+            </div>
+            <div class="district-tabs" id="district-tabs">
+              <button class="district-btn active" onclick="selectDistrict('Maadi', this)">المعادي</button>
+              <button class="district-btn" onclick="selectDistrict('Nasr City', this)">مدينة نصر</button>
+              <button class="district-btn" onclick="selectDistrict('New Cairo', this)">القاهرة الجديدة</button>
+              <button class="district-btn" onclick="selectDistrict('Heliopolis', this)">مصر الجديدة</button>
+              <button class="district-btn" onclick="selectDistrict('Sheikh Zayed', this)">الشيخ زايد</button>
+            </div>
+          </div>
+
+          <div class="blueprint-grid">
+            <div class="map-canvas-box">
+              <svg id="urban-map-svg" viewBox="0 0 460 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg">
+                <!-- Horizon & Ground -->
+                <rect x="0" y="0" width="460" height="122" rx="14" fill="#0A332F"/>
+                <rect x="0" y="122" width="460" height="53" rx="12" fill="#102825"/>
+
+                <!-- Decorative Blocks -->
+                <rect x="22" y="54" width="44" height="68" rx="5" fill="#165750" stroke="#6BB8AE" stroke-opacity="0.3"/>
+                <rect x="74" y="42" width="50" height="80" rx="5" fill="#1B665D" stroke="#6BB8AE" stroke-opacity="0.3"/>
+                <rect x="332" y="48" width="46" height="74" rx="5" fill="#165750" stroke="#6BB8AE" stroke-opacity="0.3"/>
+
+                <!-- Highlighted Residential Home / Tower -->
+                <g id="map-home-group">
+                  <rect x="148" y="40" width="76" height="82" rx="7" fill="#FAF8F5" stroke="#D4AF37" stroke-width="2.5"/>
+                  <path d="M140 44L186 18L232 44H140Z" fill="#D4AF37"/>
+                  <rect x="160" y="54" width="14" height="13" rx="2" fill="#0B3B36"/>
+                  <rect x="198" y="54" width="14" height="13" rx="2" fill="#0B3B36"/>
+                  <rect x="160" y="75" width="14" height="13" rx="2" fill="#0B3B36"/>
+                  <rect x="198" y="75" width="14" height="13" rx="2" fill="#0B3B36"/>
+                  <rect x="179" y="96" width="14" height="26" rx="3" fill="#1B7A6E"/>
+                  <circle cx="186" cy="11" r="4.5" fill="#22C55E"/>
+                </g>
+
+                <!-- Transit / Hub Station on Right -->
+                <rect x="388" y="58" width="56" height="64" rx="7" fill="#0B3B36" stroke="#F3C64F" stroke-width="1.8"/>
+                <rect x="394" y="45" width="44" height="14" rx="4" fill="#F3C64F"/>
+                <text id="map-hub-label" x="416" y="55" text-anchor="middle" fill="#0B3B36" font-size="8.5" font-weight="900" font-family="Cairo, sans-serif">METRO</text>
+                <rect x="398" y="68" width="15" height="22" rx="2.5" fill="#1B7A6E"/>
+                <rect x="419" y="68" width="15" height="22" rx="2.5" fill="#1B7A6E"/>
+
+                <!-- Road & Transit Line -->
+                <line x1="0" y1="136" x2="460" y2="136" stroke="#537A75" stroke-width="2" stroke-dasharray="9 7"/>
+                <path id="map-route-path" d="M186 122V152H416V122" stroke="#F3C64F" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
+
+                <!-- Moving Transit Capsule -->
+                <g class="metro-pulse">
+                  <rect x="276" y="144" width="66" height="16" rx="5" fill="#F3C64F"/>
+                  <rect x="283" y="148" width="10" height="7" rx="1.5" fill="#0B3B36"/>
+                  <rect x="297" y="148" width="10" height="7" rx="1.5" fill="#0B3B36"/>
+                  <rect x="311" y="148" width="10" height="7" rx="1.5" fill="#0B3B36"/>
+                  <rect x="325" y="148" width="10" height="7" rx="1.5" fill="#0B3B36"/>
+                </g>
+
+                <!-- Status Pill inside SVG -->
+                <rect x="16" y="16" width="115" height="24" rx="12" fill="rgba(212,175,55,0.16)" stroke="rgba(243,198,79,0.45)"/>
+                <text id="map-badge-text" x="73.5" y="31" text-anchor="middle" fill="#F3C64F" font-size="10" font-weight="800" font-family="Cairo, sans-serif">المعادي · Maadi</text>
+              </svg>
+              <div class="map-legend">
+                <span><i class="dot-green"></i> الوحدة المختارة</span>
+                <span><i class="dot-gold"></i> مسار الربط والمواصلات</span>
+                <span><i class="dot-cyan"></i> النسيج العمراني للحي</span>
+              </div>
+            </div>
+
+            <div class="radar-panel" id="radar-panel">
+              <div class="radar-title-row">
+                <b id="radar-area-name">المعادي — هدوء وشبكة مترو مباشرة</b>
+                <span class="radar-tag" id="radar-verdict">سعر تنافسي</span>
+              </div>
+
+              <div class="meter-block">
+                <div class="meter-label"><span>سهولة الوصول والمترو/المحاور</span><b id="m-transit-val">92%</b></div>
+                <div class="meter-track"><div class="meter-fill" id="m-transit-bar" style="width:92%;"></div></div>
+              </div>
+
+              <div class="meter-block">
+                <div class="meter-label"><span>توافر الخدمات والمدارس والمرافق</span><b id="m-services-val">88%</b></div>
+                <div class="meter-track"><div class="meter-fill" id="m-services-bar" style="width:88%;"></div></div>
+              </div>
+
+              <div class="meter-block">
+                <div class="meter-label"><span>مؤشر عدالة التسعير مقارنة بالمنطقة</span><b id="m-fair-val">85%</b></div>
+                <div class="meter-track"><div class="meter-fill" id="m-fair-bar" style="width:85%;"></div></div>
+              </div>
+
+              <div class="radar-insight" id="radar-insight-text">
+                تتميز المعادي بشارع سكني هادئ مع اتصال مباشر بالمترو والكورنيش، وهو ما يجعل الوحدات القريبة من المحطات تحافظ على قيمتها الإيجارية والبيعية.
+              </div>
+
+              <div class="radar-cta-row">
+                <button class="btn btn-gold" style="padding:0.6rem 1.15rem;font-size:0.88rem;" onclick="askDarakForDistrict()">💬 اسأل دارك عن وحدات هذه المنطقة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creative Upgrade #2: Fair Price & Installment Estimator -->
+      <div class="calc-stage" id="fair-price-calculator">
+        <div class="calc-header">
+          <div>
+            <h3>🧮 حاسبة السعر العادل للمتر والقسط التقديري</h3>
+            <p>أدخل سعر الوحدة ومساحتها والمنطقة عشان تحسب سعر المتر وتقارنه بمتوسط المنطقة وتقدّر القسط الشهري فوراً.</p>
+          </div>
+          <span class="calc-pill">⚡ حساب فوري تفاعلي</span>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-field">
+              <label for="calc-area">المنطقة</label>
+              <select id="calc-area" onchange="recalculateUnit()">
+                <option value="Maadi" data-avg="33000">المعادي (متوسط ~33,000 ج.م/م²)</option>
+                <option value="Nasr City" data-avg="24000">مدينة نصر (متوسط ~24,000 ج.م/م²)</option>
+                <option value="New Cairo" data-avg="30500">القاهرة الجديدة (متوسط ~30,500 ج.م/م²)</option>
+                <option value="Heliopolis" data-avg="34500">مصر الجديدة (متوسط ~34,500 ج.م/م²)</option>
+                <option value="Sheikh Zayed" data-avg="31500">الشيخ زايد (متوسط ~31,500 ج.م/م²)</option>
+                <option value="Dokki" data-avg="32500">الدقي (متوسط ~32,500 ج.م/م²)</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-price">سعر الوحدة (ج.م)</label>
+              <input type="number" id="calc-price" value="4450000" min="500000" step="50000" oninput="recalculateUnit()">
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-size">المساحة (م²)</label>
+              <input type="number" id="calc-size" value="135" min="35" max="1500" step="5" oninput="recalculateUnit()">
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-down">المقدم (%)</label>
+              <select id="calc-down" onchange="recalculateUnit()">
+                <option value="100">100% كاش</option>
+                <option value="20">20% مقدم</option>
+                <option value="30" selected>30% مقدم</option>
+                <option value="50">50% مقدم</option>
+              </select>
+            </div>
+
+            <div class="calc-field" style="grid-column: 1 / -1;">
+              <label for="calc-years">مدة التقسيط (بالسنوات — في حال عدم اختيار كاش)</label>
+              <select id="calc-years" onchange="recalculateUnit()">
+                <option value="3">3 سنوات (36 شهراً)</option>
+                <option value="4" selected>4 سنوات (48 شهراً)</option>
+                <option value="5">5 سنوات (60 شهراً)</option>
+                <option value="7">7 سنوات (84 شهراً)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result-card">
+            <div class="calc-kpis">
+              <div class="calc-kpi">
+                <span>سعر المتر للوحدة</span>
+                <b id="res-ppm">32,963 ج.م</b>
+              </div>
+              <div class="calc-kpi">
+                <span>متوسط المنطقة الاسترشادي</span>
+                <b id="res-avg">33,000 ج.م</b>
+              </div>
+              <div class="calc-kpi">
+                <span>المقدم المطلوب</span>
+                <b id="res-down">1,335,000 ج.م</b>
+              </div>
+              <div class="calc-kpi">
+                <span>القسط الشهري التقديري</span>
+                <b id="res-monthly">64,896 ج.م</b>
+              </div>
+            </div>
+
+            <div class="verdict-banner" id="res-verdict">
+              📊 السعر قريب جداً من متوسط المنطقة (-0.1%) — تقييم مبدئي متوازن.
+            </div>
+
+            <div>
+              <button class="btn btn-gold" style="width:100%;" onclick="sendCalcToDarak()">💬 ابعت التقييم ده لدارك يكمل تحليل الوحدات</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- Sample Listings -->
   <section id="listings">
     <div class="wrap">
@@ -647,6 +1236,162 @@ footer b { color: #fff; }
 </footer>
 
 <script>
+
+/* =========================================================================
+   CREATIVE RADAR CONTROLLER
+   ========================================================================= */
+const DISTRICT_PROFILES = {
+  'Maadi': {
+    label: 'المعادي · Maadi',
+    hub: 'METRO',
+    title: 'المعادي — هدوء وشبكة مترو مباشرة',
+    verdict: 'سعر تنافسي',
+    transit: 92,
+    services: 88,
+    fair: 85,
+    insight: 'تتميز المعادي بشوارع سكنية هادئة وأشجار مع وصول سريع للمترو والكورنيش، مما يمنح الوحدات القريبة من المحطات طلباً مستقراً.',
+    prompt: 'عايز شقة 3 غرف في المعادي تحت 5 مليون وقريبة من المترو'
+  },
+  'Nasr City': {
+    label: 'مدينة نصر · Nasr City',
+    hub: 'HUB',
+    title: 'مدينة نصر — حيوية وخدمات متكاملة',
+    verdict: 'فرص تقسيط جيدة',
+    transit: 89,
+    services: 94,
+    fair: 87,
+    insight: 'مدينة نصر تجمع بين الكثافة الخدمية العالية وتنوع خطط السداد، خاصة في المحاور القريبة من عباس العقاد ومكرم عبيد.',
+    prompt: 'عايز شقة 3 غرف في مدينة نصر بالتقسيط'
+  },
+  'New Cairo': {
+    label: 'القاهرة الجديدة · New Cairo',
+    hub: 'AXIS',
+    title: 'القاهرة الجديدة — تخطيط حديث ومجتمعات سكنية',
+    verdict: 'نمو طويل الأجل',
+    transit: 80,
+    services: 91,
+    fair: 82,
+    insight: 'تعتمد القاهرة الجديدة على المحاور الرئيسية والكمبوندات الحديثة مع مساحات أوسع ومناسبات سكنية عائلية طويلة المدى.',
+    prompt: 'عايز شقة في القاهرة الجديدة في حدود 6.5 مليون'
+  },
+  'Heliopolis': {
+    label: 'مصر الجديدة · Heliopolis',
+    hub: 'METRO',
+    title: 'مصر الجديدة — طابع معماري وموقع مركزي',
+    verdict: 'قيمة موقع مرتفعة',
+    transit: 86,
+    services: 90,
+    fair: 81,
+    insight: 'مناطق مثل الكوربة والميرغني تقدم طابعاً معمارياً مميزاً وقرباً من محاور وسط البلد ومدينة نصر.',
+    prompt: 'أرخص شقة في مصر الجديدة وهل سعرها عادل؟'
+  },
+  'Sheikh Zayed': {
+    label: 'الشيخ زايد · Zayed',
+    hub: 'PARK',
+    title: 'الشيخ زايد — هدوء ومساحات خضراء',
+    verdict: 'مقارنة السعر ضرورية',
+    transit: 78,
+    services: 87,
+    fair: 76,
+    insight: 'تتميز زايد بالهدوء والمساحات المفتوحة، ويُنصح دائماً بمقارنة سعر المتر بين الأحياء والمشروعات المتجاورة قبل القرار.',
+    prompt: 'عايز شقة في الشيخ زايد وشوف هل سعرها عادل'
+  }
+};
+
+let activeDistrictKey = 'Maadi';
+
+function selectDistrict(key, btnEl) {
+  activeDistrictKey = key;
+  const profile = DISTRICT_PROFILES[key];
+  if (!profile) return;
+
+  document.querySelectorAll('.district-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+
+  document.getElementById('map-badge-text').textContent = profile.label;
+  document.getElementById('map-hub-label').textContent = profile.hub;
+  document.getElementById('radar-area-name').textContent = profile.title;
+  document.getElementById('radar-verdict').textContent = profile.verdict;
+
+  document.getElementById('m-transit-val').textContent = profile.transit + '%';
+  document.getElementById('m-transit-bar').style.width = profile.transit + '%';
+
+  document.getElementById('m-services-val').textContent = profile.services + '%';
+  document.getElementById('m-services-bar').style.width = profile.services + '%';
+
+  document.getElementById('m-fair-val').textContent = profile.fair + '%';
+  document.getElementById('m-fair-bar').style.width = profile.fair + '%';
+
+  document.getElementById('radar-insight-text').textContent = profile.insight;
+}
+
+function askDarakForDistrict() {
+  const profile = DISTRICT_PROFILES[activeDistrictKey];
+  if (!profile) return;
+  sendQuickPrompt(profile.prompt);
+}
+
+
+/* =========================================================================
+   CREATIVE CALCULATOR CONTROLLER
+   ========================================================================= */
+function recalculateUnit() {
+  const areaSelect = document.getElementById('calc-area');
+  const avgPpm = parseFloat(areaSelect.selectedOptions[0].dataset.avg) || 30000;
+  const areaLabel = areaSelect.selectedOptions[0].text.split('(')[0].trim();
+
+  const price = Math.max(0, parseFloat(document.getElementById('calc-price').value) || 0);
+  const size = Math.max(1, parseFloat(document.getElementById('calc-size').value) || 1);
+  const downPct = parseFloat(document.getElementById('calc-down').value) || 100;
+  const years = parseInt(document.getElementById('calc-years').value, 10) || 4;
+
+  const ppm = Math.round(price / size);
+  const downAmount = Math.round((price * downPct) / 100);
+  const remaining = Math.max(0, price - downAmount);
+  const monthly = downPct >= 100 ? 0 : Math.round(remaining / (years * 12));
+
+  const diffPct = ((ppm - avgPpm) / avgPpm) * 100;
+  const roundedDiff = Math.round(diffPct * 10) / 10;
+
+  let verdictText = '';
+  let bannerBg = 'rgba(34, 197, 94, 0.16)';
+  let bannerBorder = 'rgba(34, 197, 94, 0.4)';
+  let bannerColor = '#DCFCE7';
+
+  if (roundedDiff <= -5) {
+    verdictText = `🔥 أقل من متوسط ${areaLabel} بحوالي ${Math.abs(roundedDiff)}% — مؤشر سعري جذاب مقارنة بالمتوسط.`;
+  } else if (roundedDiff >= 10) {
+    verdictText = `⚠️ أعلى من متوسط ${areaLabel} بحوالي +${roundedDiff}% — يُنصح بمقارنة التشطيب والموقع بدقة.`;
+    bannerBg = 'rgba(245, 158, 11, 0.18)';
+    bannerBorder = 'rgba(245, 158, 11, 0.45)';
+    bannerColor = '#FEF3C7';
+  } else {
+    const sign = roundedDiff > 0 ? '+' : '';
+    verdictText = `📊 قريب من متوسط ${areaLabel} (${sign}${roundedDiff}%) — تسعير متوازن في نطاق السوق.`;
+  }
+
+  document.getElementById('res-ppm').textContent = ppm.toLocaleString('en-US') + ' ج.م';
+  document.getElementById('res-avg').textContent = avgPpm.toLocaleString('en-US') + ' ج.م';
+  document.getElementById('res-down').textContent = downAmount.toLocaleString('en-US') + ' ج.م';
+  document.getElementById('res-monthly').textContent = downPct >= 100 ? 'كاش (بدون أقساط)' : monthly.toLocaleString('en-US') + ' ج.م';
+
+  const vBanner = document.getElementById('res-verdict');
+  vBanner.textContent = verdictText;
+  vBanner.style.background = bannerBg;
+  vBanner.style.borderColor = bannerBorder;
+  vBanner.style.color = bannerColor;
+}
+
+function sendCalcToDarak() {
+  const areaSelect = document.getElementById('calc-area');
+  const areaLabel = areaSelect.selectedOptions[0].text.split('(')[0].trim();
+  const price = Number(document.getElementById('calc-price').value || 0).toLocaleString('en-US');
+  const size = document.getElementById('calc-size').value || 0;
+  sendQuickPrompt(`عايز وحدات في ${areaLabel} بمساحة حوالي ${size} م² وميزانية ${price} ج.م وهل السعر عادل؟`);
+}
+
+recalculateUnit();
+
 /* =========================================================================
    1. CONFIGURATION: ضع رابط الـ n8n Production Webhook هنا عند النشر الحي
    ========================================================================= */
