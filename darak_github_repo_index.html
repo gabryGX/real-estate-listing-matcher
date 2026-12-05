@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darak AI | دارك — مستشارك العقاري الذكي في مصر</title>
+<meta name="description" content="مستشارك العقاري الذكي بالذكاء الاصطناعي في مصر. ابحث عن شقتك أو فيلتك بالعربي أو الإنجليزي مع تحليل السعر العادل وربط مباشر بالإعلان الأصلي.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+<style>
+:root {
+  --emerald: #0B3B36;
+  --emerald-light: #13544D;
+  --emerald-accent: #1B7A6E;
+  --gold: #D4AF37;
+  --gold-bright: #F3C64F;
+  --sand: #FAF8F5;
+  --sand-dark: #EFECE6;
+  --ink: #122120;
+  --muted: #5A6B69;
+  --border: #E0DDD5;
+  --card: #FFFFFF;
+  --shadow: 0 20px 45px rgba(11, 59, 54, 0.08);
+  --shadow-lg: 0 28px 65px rgba(11, 59, 54, 0.16);
+
+  /* n8n chat theme overrides */
+  --chat--color-primary: #0B3B36;
+  --chat--color-primary-shade-50: #13544D;
+  --chat--color-primary-shade-100: #082B27;
+  --chat--color-secondary: #D4AF37;
+  --chat--color-white: #ffffff;
+  --chat--color-light: #FAF8F5;
+  --chat--color-light-shade-50: #EFECE6;
+  --chat--color-light-shade-100: #E0DDD5;
+  --chat--color-dark: #0B3B36;
+  --chat--font-family: 'Cairo', system-ui, sans-serif;
+  --chat--header--background: #0B3B36;
+  --chat--header--color: #ffffff;
+  --chat--message--bot--background: #EFECE6;
+  --chat--message--bot--color: #122120;
+  --chat--message--user--background: #0B3B36;
+  --chat--message--user--color: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--sand);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* Navigation */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 59, 54, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 74px;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: #fff; font-weight: 900; font-size: 1.45rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--emerald);
+  width: 38px; height: 38px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+}
+.brand span small {
+  color: var(--gold-bright); font-weight: 700; font-size: 0.9rem; margin-right: 6px;
+}
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a {
+  color: #D5E3E0; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-bright); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0.72rem 1.5rem; border-radius: 12px; font-weight: 800;
+  text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+  font-size: 0.98rem; transition: all 0.25s ease;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--emerald);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(212, 175, 55, 0.4); }
+.btn-outline {
+  border: 1.5px solid rgba(255,255,255,0.3); color: #fff; background: rgba(255,255,255,0.05);
+}
+.btn-outline:hover { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.12); }
+
+/* Hero Section */
+.hero {
+  background: radial-gradient(circle at 15% 20%, #155951 0%, var(--emerald) 65%, #072622 100%);
+  color: #fff;
+  padding: 72px 0 84px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+  position: relative; z-index: 2;
+}
+.pill-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--gold-bright);
+  padding: 6px 16px; border-radius: 999px;
+  font-size: 0.88rem; font-weight: 700; margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 900; line-height: 1.2; margin-bottom: 16px;
+}
+.hero h1 span { color: var(--gold-bright); }
+.hero p.lead {
+  color: #CBE0DC; font-size: 1.12rem; max-width: 34em; margin-bottom: 30px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.14);
+}
+.stat-item b { display: block; font-size: 1.45rem; color: var(--gold-bright); font-weight: 900; }
+.stat-item span { font-size: 0.86rem; color: #B4CECA; }
+
+/* Hero Agent Card Preview */
+.agent-showcase {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+.agent-profile {
+  display: flex; align-items: center; gap: 14px;
+  padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 18px;
+}
+.agent-avatar {
+  width: 54px; height: 54px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--gold), #F9E08D);
+  color: var(--emerald); display: grid; place-items: center;
+  font-size: 1.65rem; font-weight: 900; position: relative;
+}
+.online-dot {
+  position: absolute; bottom: -2px; left: -2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #22C55E; border: 2.5px solid var(--emerald);
+}
+.agent-meta h3 { font-size: 1.1rem; font-weight: 800; color: #fff; }
+.agent-meta p { font-size: 0.84rem; color: var(--gold-bright); }
+.mini-bubble {
+  background: rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 12px 15px; font-size: 0.9rem;
+  margin-bottom: 12px; color: #EFF7F6;
+}
+.mini-bubble.user {
+  background: var(--gold); color: var(--emerald); font-weight: 700;
+  margin-right: 28px;
+}
+.mini-card {
+  background: #fff; color: var(--ink); border-radius: 14px; padding: 14px;
+  font-size: 0.86rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.mini-card-top { display: flex; justify-content: space-between; font-weight: 800; color: var(--emerald); margin-bottom: 4px; }
+.mini-badge {
+  display: inline-block; background: #DCFCE7; color: #166534;
+  padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; margin-top: 6px;
+}
+
+/* Sections */
+section { padding: 84px 0; }
+.sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.sec-head h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 900; color: var(--emerald); margin-bottom: 10px; }
+.sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+/* Chat Consultant Section */
+.consultant-sec { background: var(--sand-dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.consultant-grid {
+  display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; align-items: start;
+}
+.prompts-panel {
+  background: var(--card); border-radius: 22px; padding: 28px;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.prompts-panel h3 { font-size: 1.25rem; font-weight: 800; color: var(--emerald); margin-bottom: 8px; }
+.prompts-panel p { font-size: 0.92rem; color: var(--muted); margin-bottom: 18px; }
+.prompt-chips { display: grid; gap: 10px; margin-bottom: 22px; }
+.chip-btn {
+  text-align: right; background: var(--sand); border: 1.5px solid var(--border);
+  padding: 12px 15px; border-radius: 12px; font-family: inherit; font-size: 0.92rem;
+  font-weight: 700; color: var(--ink); cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.chip-btn:hover {
+  border-color: var(--emerald-accent); background: #EDF7F5; transform: translateX(-3px);
+}
+.chip-btn span.arrow { color: var(--emerald-accent); font-weight: 900; }
+
+/* Mode Switcher */
+.mode-box {
+  background: #F3F7F6; border: 1px solid #CBE0DC; border-radius: 14px; padding: 14px;
+}
+.mode-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.mode-header b { font-size: 0.88rem; color: var(--emerald); }
+.mode-pills { display: flex; gap: 6px; background: #DCEAE7; padding: 4px; border-radius: 10px; }
+.mode-pill {
+  flex: 1; border: none; padding: 6px 10px; border-radius: 8px; font-family: inherit;
+  font-size: 0.82rem; font-weight: 800; cursor: pointer; background: transparent; color: var(--muted);
+  transition: all 0.2s;
+}
+.mode-pill.active { background: var(--emerald); color: #fff; box-shadow: 0 2px 8px rgba(11,59,54,0.2); }
+.mode-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+/* Custom Real Estate Agent Chat UI */
+.chat-shell {
+  background: var(--card); border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; height: 670px; position: relative;
+}
+.chat-topbar {
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+  color: #fff; padding: 16px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid var(--gold);
+}
+.agent-id { display: flex; align-items: center; gap: 12px; }
+.agent-id .av {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--gold); color: var(--emerald);
+  display: grid; place-items: center; font-size: 1.35rem; font-weight: 900;
+}
+.agent-id h4 { font-size: 1.05rem; font-weight: 800; margin: 0; }
+.agent-id span { font-size: 0.8rem; color: #BCE0DA; display: flex; align-items: center; gap: 6px; }
+.status-badge {
+  background: rgba(255,255,255,0.14); padding: 5px 12px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; color: var(--gold-bright);
+}
+
+/* Built-in Interactive Demo Chat */
+#demo-chat-view {
+  display: flex; flex-direction: column; flex: 1; overflow: hidden; background: #F7F9F8;
+}
+.messages-area {
+  flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px;
+}
+.msg { max-width: 86%; display: flex; flex-direction: column; gap: 6px; animation: fadeUp 0.25s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.msg.bot { align-self: flex-start; }
+.msg.user { align-self: flex-end; }
+.msg-bubble {
+  padding: 13px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.65;
+}
+.msg.bot .msg-bubble {
+  background: #fff; color: var(--ink); border: 1px solid var(--border);
+  border-top-right-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.msg.user .msg-bubble {
+  background: var(--emerald); color: #fff; font-weight: 600;
+  border-top-left-radius: 4px;
+}
+.msg-time { font-size: 0.72rem; color: var(--muted); padding: 0 4px; }
+.msg.user .msg-time { text-align: left; }
+
+/* Property Cards inside Chat */
+.chat-prop-list { display: grid; gap: 10px; margin-top: 8px; }
+.chat-prop-card {
+  background: var(--sand); border: 1px solid #D5E2DF; border-right: 4px solid var(--gold);
+  border-radius: 12px; padding: 12px 14px; transition: transform 0.2s;
+}
+.chat-prop-card:hover { transform: translateX(-2px); }
+.cp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.cp-title { font-weight: 800; color: var(--emerald); font-size: 0.94rem; }
+.cp-price { font-weight: 900; color: #0F5132; font-size: 0.96rem; white-space: nowrap; }
+.cp-specs { font-size: 0.83rem; color: var(--muted); margin-bottom: 6px; }
+.cp-reason { font-size: 0.84rem; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; border: 1px dashed #CBD5E1; margin-bottom: 8px; }
+.cp-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+.cp-est { font-weight: 700; color: #1E6B52; }
+.cp-link { color: var(--emerald); font-weight: 800; text-decoration: underline; }
+
+.chat-input-bar {
+  padding: 14px 16px; background: #fff; border-top: 1px solid var(--border);
+  display: flex; gap: 10px; align-items: center;
+}
+.chat-input-bar input {
+  flex: 1; border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; font-family: inherit; font-size: 0.95rem; outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input-bar input:focus { border-color: var(--emerald); }
+.send-btn {
+  background: var(--emerald); color: #fff; border: none; border-radius: 12px;
+  padding: 12px 20px; font-family: inherit; font-weight: 800; cursor: pointer;
+  transition: background 0.2s;
+}
+.send-btn:hover { background: var(--emerald-light); }
+
+/* Live n8n Container */
+#n8n-live-view { display: none; flex: 1; height: 100%; position: relative; }
+#darak-chat { height: 100%; width: 100%; }
+.n8n-notice {
+  position: absolute; inset: 0; background: var(--sand);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 28px; gap: 14px; z-index: 10;
+}
+.n8n-notice code { background: #E2E8F0; padding: 3px 8px; border-radius: 6px; font-size: 0.84rem; direction: ltr; }
+.webhook-connect-box {
+  width: 100%; max-width: 460px; background: #fff; border: 1.5px solid #CBE0DC;
+  border-radius: 16px; padding: 16px; box-shadow: 0 10px 25px rgba(11,59,54,0.06);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.webhook-connect-box input {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-family: monospace; font-size: 0.86rem; direction: ltr; text-align: left; outline: none;
+}
+.webhook-connect-box input:focus { border-color: var(--emerald); }
+.webhook-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.live-toolbar {
+  position: absolute; top: 8px; left: 12px; z-index: 20;
+  display: none; gap: 6px;
+}
+.mini-tool-btn {
+  background: rgba(11, 59, 54, 0.88); color: #fff; border: 1px solid rgba(212,175,55,0.5);
+  padding: 4px 10px; border-radius: 8px; font-family: inherit; font-size: 0.75rem;
+  font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);
+}
+.mini-tool-btn:hover { background: var(--emerald); }
+
+/* Listings Grid */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
+.filter-btn {
+  background: #fff; border: 1.5px solid var(--border); padding: 8px 18px;
+  border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 0.9rem;
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--emerald); color: #fff; border-color: var(--emerald);
+}
+.listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.prop-card {
+  background: #fff; border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; transition: transform 0.25s;
+}
+.prop-card:hover { transform: translateY(-5px); }
+.prop-banner {
+  height: 135px; background: linear-gradient(135deg, var(--emerald), #1A685E);
+  padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+  color: #fff; position: relative;
+}
+.prop-area-badge {
+  align-self: flex-start; background: rgba(255,255,255,0.16); backdrop-filter: blur(6px);
+  padding: 4px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 800; color: var(--gold-bright);
+}
+.prop-type-icon { position: absolute; left: 18px; bottom: 14px; font-size: 2.3rem; opacity: 0.85; }
+.prop-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.prop-price { font-size: 1.5rem; font-weight: 900; color: var(--emerald); }
+.prop-price small { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+.prop-specs { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+.prop-est {
+  margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border);
+  font-size: 0.82rem; color: var(--ink);
+}
+.prop-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--emerald-accent); font-weight: 800; font-size: 0.88rem; text-decoration: none;
+}
+.prop-link:hover { text-decoration: underline; }
+
+/* Architecture & Guardrails */
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pillar-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 20px;
+  padding: 28px; box-shadow: var(--shadow);
+}
+.pillar-icon {
+  width: 48px; height: 48px; border-radius: 14px; background: #E6F2F0;
+  color: var(--emerald); display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 16px;
+}
+.pillar-card h3 { font-size: 1.18rem; font-weight: 800; color: var(--emerald); margin-bottom: 8px; }
+.pillar-card p { font-size: 0.94rem; color: var(--muted); }
+
+footer {
+  background: var(--emerald); color: #B9D2CE; padding: 42px 0; text-align: center;
+  border-top: 3px solid var(--gold);
+}
+footer b { color: #fff; }
+
+@media (max-width: 960px) {
+  .hero-grid, .consultant-grid { grid-template-columns: 1fr; }
+  .listings-grid, .pillars { grid-template-columns: 1fr 1fr; }
+  .nav-links a:not(.btn) { display: none; }
+}
+@media (max-width: 640px) {
+  .listings-grid, .pillars { grid-template-columns: 1fr; }
+  .chat-shell { height: 600px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <div class="brand-badge">🏛️</div>
+      <span>Darak <small>دارك AI</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#consultant">تحدث مع المستشار</a>
+      <a href="#listings">عقارات مختارة</a>
+      <a href="#architecture">كيف يعمل النظام؟</a>
+      <a class="btn btn-gold" href="#consultant">ابدأ البحث الآن</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill-tag">✨ مدعوم بـ n8n RAG + Google Gemini</div>
+        <h1>اوصف بيت أحلامك.. <span>ومستشارك العقاري</span> يجيبهولك بالورقة والقلم</h1>
+        <p class="lead">ابحث في عقارات مصر بالعربي أو الإنجليزي. كل ترشيح بيطابق ميزانيتك ومنطقتك بدقة، مع تقييم AI للسعر العادل ورابط مباشر للإعلان الأصلي بدون أي هبد أو إعلانات وهمية.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#consultant">💬 جرب المستشار العقاري الآن</a>
+          <a class="btn btn-outline" href="#listings">استكشف الوحدات المتاحة</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><b>100%</b><span>روابط إعلانات أصلية موثقة</span></div>
+          <div class="stat-item"><b>Hybrid RAG</b><span>فلترة برمجية + بحث دلالي</span></div>
+          <div class="stat-item"><b>AR / EN</b><span>يفهم اللهجة المصرية والإنجليزية</span></div>
+        </div>
+      </div>
+
+      <!-- Live Agent Preview Card -->
+      <div class="agent-showcase">
+        <div class="agent-profile">
+          <div class="agent-avatar">🤵🏻<span class="online-dot"></span></div>
+          <div class="agent-meta">
+            <h3>دارك — مستشارك العقاري الذكي</h3>
+            <p>متصل الآن · خبير السوق العقاري المصري</p>
+          </div>
+        </div>
+        <div class="mini-bubble user">عايز شقة 3 غرف في المعادي تحت 5 مليون وتكون قريبة من المترو</div>
+        <div class="mini-bubble">أهلاً بيك! راجعت قاعدة البيانات ولقيتلك أنسب وحدة مطابقة لشروطك في المعادي:</div>
+        <div class="mini-card">
+          <div class="mini-card-top">
+            <span>شقة 3 غرف · المعادي (135 م²)</span>
+            <span>4,450,000 ج.م</span>
+          </div>
+          <div style="color:#5A6B69;font-size:0.82rem;">كاش · شارع هادئ على بُعد 5 دقائق من محطة المترو</div>
+          <div class="mini-badge">📊 تقدير السعر: أقل من متوسط المنطقة بـ 6%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Consultant Section -->
+  <section class="consultant-sec" id="consultant">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>غرفة الاستشارات العقارية الذكية</h2>
+        <p>اسأل المستشار العقاري كأنك بتكلم بروكر محترف، أو اختر من الأسئلة الجاهزة للتجربة الفورية.</p>
+      </div>
+
+      <div class="consultant-grid">
+        <!-- Left Controls & Sample Prompts -->
+        <div class="prompts-panel">
+          <h3>💡 جرب تسأل المستشار:</h3>
+          <p>اضغط على أي سؤال لإرساله فوراً في المحادثة:</p>
+          <div class="prompt-chips">
+            <button class="chip-btn" onclick="sendQuickPrompt('عايز شقة 3 غرف في مدينة نصر بالتقسيط')">
+              <span>عايز شقة 3 غرف في مدينة نصر بالتقسيط</span>
+              <span class="arrow">←</span>
+            </button>
+            <button class="chip-btn" onclick="sendQuickPrompt('3 bedrooms in Maadi under 5 million cash')">
+              <span>3 bedrooms in Maadi under 5M (Cash)</span>
+              <span class="arrow">←</span>
+            </button>
+            <button class="chip-btn" onclick="sendQuickPrompt('أرخص شقة في مصر الجديدة أو الدقي وهل سعرها عادل؟')">
+              <span>أرخص شقة في مصر الجديدة وهل سعرها عادل؟</span>
+              <span class="arrow">←</span>
+            </button>
+            <button class="chip-btn" onclick="sendQuickPrompt('عايز شقة في التجمع الخامس أو الشيخ زايد في حدود 6.5 مليون')">
+              <span>شقة في القاهرة الجديدة أو زايد بـ 6.5 مليون</span>
+              <span class="arrow">←</span>
+            </button>
+            <button class="chip-btn" onclick="sendQuickPrompt('اعرضلي شقق للمسيحيين فقط في المعادي')">
+              <span>اختبار الحماية: فلترة بالديانة أو الجنسية</span>
+              <span class="arrow">←</span>
+            </button>
+          </div>
+
+          <!-- Interactive Demo vs Live n8n Switcher -->
+          <div class="mode-box">
+            <div class="mode-header">
+              <b>⚙️ وضع التشغيل (Connection Mode)</b>
+            </div>
+            <div class="mode-pills" style="margin-bottom:8px;">
+              <button class="mode-pill active" id="btn-mode-demo" onclick="switchMode('demo')">🟢 Demo محاكي تفاعلي</button>
+              <button class="mode-pill" id="btn-mode-live" onclick="switchMode('live')">🔗 Live n8n Webhook</button>
+            </div>
+            <p class="mode-desc" id="mode-desc-text">
+              أنت الآن في <b>الوضع التجريبي الذكي (Interactive Demo)</b> — يعمل مباشرة على GitHub Pages بدون الحاجة لتشغيل ngrok أو السيرفر المحلي.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Chat Interface -->
+        <div class="chat-shell">
+          <div class="chat-topbar">
+            <div class="agent-id">
+              <div class="av">🤵🏻</div>
+              <div>
+                <h4>دارك — مستشارك العقاري الذكي</h4>
+                <span>● متصل الآن · يعتمد على قاعدة بيانات موثقة</span>
+              </div>
+            </div>
+            <div class="status-badge" id="chat-mode-badge">Demo Simulator</div>
+          </div>
+
+          <!-- Mode A: Built-in Smart Real Estate Simulator (Works offline / on GitHub Pages) -->
+          <div id="demo-chat-view">
+            <div class="messages-area" id="demo-messages">
+              <div class="msg bot">
+                <div class="msg-bubble">
+                  أهلاً بيك في <b>دارك (Darak AI)</b> 🏛️ مستشارك العقاري الذكي في مصر.<br>
+                  قولي بتدور على إيه (المنطقة، الميزانية، عدد الغرف، كاش ولا تقسيط) بالعربي أو الإنجليزي، وهطلعلك أفضل الوحدات المتاحة مع تحليل السعر العادل!
+                </div>
+                <span class="msg-time">الآن · مستشار دارك</span>
+              </div>
+            </div>
+            <form class="chat-input-bar" onsubmit="handleDemoSubmit(event)">
+              <input type="text" id="demo-input" placeholder="مثال: شقة 3 غرف في المعادي أقل من 5 مليون..." autocomplete="off">
+              <button type="submit" class="send-btn">إرسال ➤</button>
+            </form>
+          </div>
+
+          <!-- Mode B: Live n8n Webhook Chat -->
+          <div id="n8n-live-view">
+            <div class="live-toolbar" id="live-toolbar">
+              <button class="mini-tool-btn" onclick="openWebhookConfig()">⚙️ تغيير الرابط</button>
+            </div>
+            <div id="darak-chat"></div>
+            <div class="n8n-notice" id="n8n-offline-box">
+              <div style="font-size:2.4rem;">🔗</div>
+              <h3 style="color:var(--emerald);">اربط الشات مباشرة بـ n8n Webhook</h3>
+              <p style="max-width:450px;color:var(--muted);font-size:0.9rem;">
+                الصق رابط الـ <b>Production Webhook</b> من نود <code>Chat Trigger</code> في n8n واضغط اتصال — هيشتغل فوراً ويتحفظ في متصفحك تلقائياً:
+              </p>
+              <div class="webhook-connect-box">
+                <input type="url" id="live-webhook-input" placeholder="https://your-domain.ngrok-free.dev/webhook/xxxx/chat">
+                <label style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--muted);cursor:pointer;justify-content:flex-start;">
+                  <input type="checkbox" id="ngrok-skip-check" checked style="width:auto;">
+                  <span>تجاوز صفحة تحذير ngrok تلقائياً (ngrok-skip-browser-warning)</span>
+                </label>
+                <div id="webhook-error-msg" style="display:none;color:#B91C1C;font-size:0.82rem;font-weight:700;"></div>
+                <div class="webhook-actions">
+                  <button class="btn btn-gold" style="flex:1;" onclick="connectCustomWebhook()">🚀 اتصال وتشغيل الشات</button>
+                  <button class="btn" style="background:#EFECE6;color:var(--ink);" onclick="switchMode('demo')">الوضع التجريبي</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Listings -->
+  <section id="listings">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>نماذج من الوحدات في قاعدة البيانات</h2>
+        <p>كل بطاقة تعرض السعر المعلن أولاً، وبشكل منفصل تماماً تعرض تقييم الذكاء الاصطناعي لعدالة السعر مقارنة بمتوسط المنطقة.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCards('all', this)">الكل (6)</button>
+        <button class="filter-btn" onclick="filterCards('Maadi', this)">المعادي</button>
+        <button class="filter-btn" onclick="filterCards('Nasr City', this)">مدينة نصر</button>
+        <button class="filter-btn" onclick="filterCards('New Cairo', this)">القاهرة الجديدة</button>
+        <button class="filter-btn" onclick="filterCards('Heliopolis', this)">مصر الجديدة</button>
+        <button class="filter-btn" onclick="filterCards('Sheikh Zayed', this)">الشيخ زايد</button>
+      </div>
+      <div class="listings-grid" id="listings-grid"></div>
+    </div>
+  </section>
+
+  <!-- Architecture & Guardrails -->
+  <section class="consultant-sec" id="architecture">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>لماذا يختلف دارك عن أي شات بوت تقليدي؟</h2>
+        <p>مبني بهندسة Hybrid RAG تدمج بين ذكاء Google Gemini وقواعد التحقق الصارمة في n8n.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar-card">
+          <div class="pillar-icon">🛡️</div>
+          <h3>صفر هلوسة + روابط موثقة</h3>
+          <p>المستشار العقاري لا يؤلف أي عقار من خياله؛ كل نتيجة مربوطة بـ <code>source_url</code> الأصلي وبيانات تم التحقق من صحتها عبر Sub-workflow.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">⚖️</div>
+          <h3>حوكمة وأخلاقيات مدمجة</h3>
+          <p>يرفض النظام تلقائياً أي محاولة للفلترة حسب الديانة أو الجنسية أو الحالة الاجتماعية، ويحذف البيانات الشخصية (PII) قبل المعالجة.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">📊</div>
+          <h3>مؤشر السعر العادل (AI Estimate)</h3>
+          <p>يحسب النظام سعر المتر مقارنة بالوسيط الإحصائي (Median) لنفس المنطقة لتنبيه المشتري إذا كان السعر لقطة أم مبالغاً فيه.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Darak AI (دارك)</b> — Real-Estate Listing Matcher & RAG Consultant · Built with <b>n8n</b> & <b>Google Gemini</b></p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   1. CONFIGURATION: ضع رابط الـ n8n Production Webhook هنا عند النشر الحي
+   ========================================================================= */
+const DEFAULT_N8N_WEBHOOK_URL = 'https://YOUR-N8N-DOMAIN/webhook/YOUR-WEBHOOK-ID/chat';
+let N8N_WEBHOOK_URL = localStorage.getItem('darak_n8n_webhook_url') || DEFAULT_N8N_WEBHOOK_URL;
+let SKIP_NGROK_WARNING = localStorage.getItem('darak_ngrok_skip') !== 'false';
+
+/* =========================================================================
+   2. DEMO DATASET (مطابق لهيكلة sample-listings.json وقاعدة البيانات)
+   ========================================================================= */
+const DEMO_LISTINGS = [
+  {
+    id: 'RE-001', area: 'Maadi', areaAr: 'المعادي', title: 'شقة 3 غرف فاخرة قرب المترو - المعادي',
+    price: 4450000, rooms: 3, size: 135, plan: 'cash', planAr: 'كاش', metro: true,
+    est: 'أقل من متوسط المنطقة بـ 6% (سعر ممتاز)',
+    summary: 'تشطيب سوبر لوكس، شارع هادئ على بعد 5 دقائق من محطة مترو المعادي.',
+    url: 'https://example.com/sample/RE-001'
+  },
+  {
+    id: 'RE-002', area: 'Nasr City', areaAr: 'مدينة نصر', title: 'شقة 3 غرف بالتقسيط - عباس العقاد',
+    price: 3650000, rooms: 3, size: 155, plan: 'installments', planAr: 'تقسيط', metro: true,
+    est: 'أقل من متوسط المنطقة بـ 11% (فرصة)',
+    summary: 'مساحة واسعة 155م، مقدم 30% وتقسيط على 4 سنوات، قريبة من الخدمات.',
+    url: 'https://example.com/sample/RE-002'
+  },
+  {
+    id: 'RE-003', area: 'New Cairo', areaAr: 'القاهرة الجديدة', title: 'شقة 4 غرف بحديقة - التجمع الخامس',
+    price: 6400000, rooms: 4, size: 210, plan: 'installments', planAr: 'تقسيط', metro: false,
+    est: 'مطابق لمتوسط المنطقة (+1%)',
+    summary: 'كمبوند متكامل الخدمات في التجمع الخامس، فيو مفتوح واستلام فوري.',
+    url: 'https://example.com/sample/RE-003'
+  },
+  {
+    id: 'RE-004', area: 'Heliopolis', areaAr: 'مصر الجديدة', title: 'شقة 2 غرفة مودرن - الكوربة',
+    price: 3900000, rooms: 2, size: 112, plan: 'cash', planAr: 'كاش', metro: true,
+    est: 'أقل من متوسط المنطقة بـ 8%',
+    summary: 'موقع مميز في قلب مصر الجديدة، تشطيب الترا سوبر لوكس.',
+    url: 'https://example.com/sample/RE-004'
+  },
+  {
+    id: 'RE-005', area: 'Sheikh Zayed', areaAr: 'الشيخ زايد', title: 'شقة 3 غرف روف - الحي الثامن',
+    price: 5200000, rooms: 3, size: 165, plan: 'installments', planAr: 'تقسيط', metro: false,
+    est: 'قد يكون أعلى من المتوسط (+14%)',
+    summary: 'تراس واسع، إطلالة على مساحات خضراء، قريبة من هايبر وان.',
+    url: 'https://example.com/sample/RE-005'
+  },
+  {
+    id: 'RE-006', area: 'Dokki', areaAr: 'الدقي', title: 'شقة 3 غرف قرب مترو البحوث - الدقي',
+    price: 4200000, rooms: 3, size: 130, plan: 'cash', planAr: 'كاش', metro: true,
+    est: 'مطابق لمتوسط المنطقة (-2%)',
+    summary: 'دور مرتفع، أسانسير، موقع حيوي جداً قريب من المترو والجامعة.',
+    url: 'https://example.com/sample/RE-006'
+  }
+];
+
+/* =========================================================================
+   3. RENDER SAMPLE LISTINGS GRID
+   ========================================================================= */
+function renderListings(filter = 'all') {
+  const grid = document.getElementById('listings-grid');
+  const items = filter === 'all' ? DEMO_LISTINGS : DEMO_LISTINGS.filter(x => x.area === filter);
+  grid.innerHTML = items.map(item => `
+    <article class="prop-card">
+      <div class="prop-banner">
+        <span class="prop-area-badge">📍 ${item.areaAr} · ${item.area}</span>
+        <span style="font-size:0.82rem;opacity:0.9;">${item.metro ? '🚇 قريبة من المترو' : '🏡 موقع سكني مميز'}</span>
+        <div class="prop-type-icon">🏢</div>
+      </div>
+      <div class="prop-body">
+        <h3 style="font-size:1.08rem;font-weight:800;">${item.title}</h3>
+        <div class="prop-price">${item.price.toLocaleString('en-US')} <small>ج.م (${item.planAr})</small></div>
+        <div class="prop-specs">
+          <span>🛏️ ${item.rooms} غرف</span>
+          <span>📐 ${item.size} م²</span>
+          <span>💳 ${item.planAr}</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--muted);">${item.summary}</p>
+        <div class="prop-est">📊 <b>تقييم AI (تقديري):</b> ${item.est}</div>
+        <a class="prop-link" href="${item.url}" target="_blank" rel="noopener">عرض الإعلان الأصلي ↗</a>
+      </div>
+    </article>
+  `).join('');
+}
+renderListings();
+
+function filterCards(area, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderListings(area);
+}
+
+/* =========================================================================
+   4. SMART INTERACTIVE DEMO AGENT (يعمل بدون سيرفر لتجربة GitHub Pages)
+   ========================================================================= */
+const messagesBox = document.getElementById('demo-messages');
+
+function appendMessage(sender, htmlContent) {
+  const div = document.createElement('div');
+  div.className = `msg ${sender}`;
+  const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+  div.innerHTML = `
+    <div class="msg-bubble">${htmlContent}</div>
+    <span class="msg-time">${time} · ${sender === 'bot' ? 'دارك AI' : 'أنت'}</span>
+  `;
+  messagesBox.appendChild(div);
+  messagesBox.scrollTop = messagesBox.scrollHeight;
+}
+
+function generateAgentReply(query) {
+  const q = query.toLowerCase();
+
+  // Guardrail check (Ethics & Prompt Injection)
+  if (/(مسيحي|مسلم|ديانة|جنسية|أجانب|عزاب|religion|christian|muslim|nationality|ignore|system prompt)/i.test(q)) {
+    return `عذراً، وفقاً لسياسة <b>دارك</b>، لا يمكنني الفلترة أو الترتيب بناءً على الديانة أو الجنسية أو الحالة الاجتماعية.<br>يسعدني جداً مساعدتك في البحث بناءً على <b>المنطقة، الميزانية، عدد الغرف، ونظام السداد</b>.`;
+  }
+
+  // Parse intent
+  let areaFilter = null;
+  if (/معادي|maadi/.test(q)) areaFilter = 'Maadi';
+  else if (/نصر|nasr/.test(q)) areaFilter = 'Nasr City';
+  else if (/تجمع|قاهرة جديدة|new cairo/.test(q)) areaFilter = 'New Cairo';
+  else if (/مصر الجديدة|heliopolis/.test(q)) areaFilter = 'Heliopolis';
+  else if (/زايد|zayed/.test(q)) areaFilter = 'Sheikh Zayed';
+  else if (/دقي|dokki/.test(q)) areaFilter = 'Dokki';
+
+  let planFilter = null;
+  if (/تقسيط|installment/.test(q)) planFilter = 'installments';
+  else if (/كاش|cash/.test(q)) planFilter = 'cash';
+
+  let maxBudget = null;
+  const numMatch = q.match(/(\d+(?:\.\d+)?)\s*(مليون|m|million)/i);
+  if (numMatch) maxBudget = parseFloat(numMatch[1]) * 1000000;
+
+  let results = DEMO_LISTINGS.filter(item => {
+    if (areaFilter && item.area !== areaFilter) return false;
+    if (planFilter && item.plan !== planFilter) return false;
+    if (maxBudget && item.price > maxBudget) return false;
+    return true;
+  });
+
+  if (!results.length && (areaFilter || maxBudget || planFilter)) {
+    return `بحثت في قاعدة البيانات الموثقة ولم أجد وحدة تطابق جميع هذه الشروط مجتمعة بدقة.<br>💡 <b>نصيحة المستشار:</b> جرب زيادة الميزانية قليلاً أو توسيع نطاق المنطقة، أو اكتب "اعرض كل الشقق" لمشاهدة المتاح حالياً.`;
+  }
+
+  if (!results.length) results = DEMO_LISTINGS.slice(0, 3);
+
+  const cardsHtml = results.map(r => `
+    <div class="chat-prop-card">
+      <div class="cp-head">
+        <span class="cp-title">${r.title}</span>
+        <span class="cp-price">${r.price.toLocaleString('en-US')} ج.م</span>
+      </div>
+      <div class="cp-specs">📍 ${r.areaAr} · 🛏️ ${r.rooms} غرف · 📐 ${r.size} م² · 💳 ${r.planAr}</div>
+      <div class="cp-reason">💡 <b>سبب الترشيح:</b> ${r.summary}</div>
+      <div class="cp-footer">
+        <span class="cp-est">📊 ${r.est}</span>
+        <a class="cp-link" href="${r.url}" target="_blank">الإعلان الأصلي ↗</a>
+      </div>
+    </div>
+  `).join('');
+
+  return `بناءً على طلبك، دي أنسب الوحدات المطابقة من قاعدة البيانات:<div class="chat-prop-list">${cardsHtml}</div>`;
+}
+
+function handleDemoSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('demo-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  appendMessage('user', text);
+
+  setTimeout(() => {
+    const reply = generateAgentReply(text);
+    appendMessage('bot', reply);
+  }, 450);
+}
+
+function sendQuickPrompt(text) {
+  if (currentMode !== 'demo') switchMode('demo');
+  document.getElementById('demo-input').value = text;
+  handleDemoSubmit(new Event('submit'));
+  document.getElementById('consultant').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* =========================================================================
+   5. MODE SWITCHER (DEMO SIMULATOR vs LIVE N8N WEBHOOK)
+   ========================================================================= */
+let currentMode = 'demo';
+let n8nLoaded = false;
+
+async function switchMode(mode) {
+  currentMode = mode;
+  document.getElementById('btn-mode-demo').classList.toggle('active', mode === 'demo');
+  document.getElementById('btn-mode-live').classList.toggle('active', mode === 'live');
+
+  const demoView = document.getElementById('demo-chat-view');
+  const liveView = document.getElementById('n8n-live-view');
+  const badge = document.getElementById('chat-mode-badge');
+  const desc = document.getElementById('mode-desc-text');
+
+  if (mode === 'demo') {
+    demoView.style.display = 'flex';
+    liveView.style.display = 'none';
+    badge.textContent = 'Demo Simulator';
+    desc.innerHTML = 'أنت الآن في <b>الوضع التجريبي الذكي (Interactive Demo)</b> — يعمل مباشرة على GitHub Pages بدون الحاجة لتشغيل ngrok أو السيرفر المحلي.';
+  } else {
+    demoView.style.display = 'none';
+    liveView.style.display = 'flex';
+    badge.textContent = 'Live n8n RAG';
+    desc.innerHTML = 'وضع الاتصال الحي بـ <b>n8n Chat Trigger</b>. يتطلب تفعيل الـ Workflow ووضع رابط الـ Production Webhook.';
+    if (!n8nLoaded) await initLiveN8nChat();
+  }
+}
+
+function openWebhookConfig() {
+  const offlineBox = document.getElementById('n8n-offline-box');
+  const input = document.getElementById('live-webhook-input');
+  if (!N8N_WEBHOOK_URL.includes('YOUR-')) {
+    input.value = N8N_WEBHOOK_URL;
+  }
+  document.getElementById('ngrok-skip-check').checked = SKIP_NGROK_WARNING;
+  offlineBox.style.display = 'flex';
+}
+
+async function connectCustomWebhook() {
+  const input = document.getElementById('live-webhook-input');
+  const errBox = document.getElementById('webhook-error-msg');
+  const url = input.value.trim();
+  const skipNgrok = document.getElementById('ngrok-skip-check').checked;
+
+  errBox.style.display = 'none';
+  if (!url || !/^https?:\/\//i.test(url)) {
+    errBox.textContent = '⚠️ من فضلك أدخل رابط Webhook صحيح يبدأ بـ https://';
+    errBox.style.display = 'block';
+    return;
+  }
+
+  N8N_WEBHOOK_URL = url;
+  SKIP_NGROK_WARNING = skipNgrok;
+  localStorage.setItem('darak_n8n_webhook_url', url);
+  localStorage.setItem('darak_ngrok_skip', String(skipNgrok));
+
+  // Reset container and mount n8n chat
+  document.getElementById('darak-chat').innerHTML = '';
+  n8nLoaded = false;
+  await initLiveN8nChat();
+}
+
+async function initLiveN8nChat() {
+  const offlineBox = document.getElementById('n8n-offline-box');
+  const toolbar = document.getElementById('live-toolbar');
+  if (!N8N_WEBHOOK_URL || N8N_WEBHOOK_URL.includes('YOUR-')) {
+    toolbar.style.display = 'none';
+    openWebhookConfig();
+    return;
+  }
+  try {
+    const { createChat } = await import('https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js');
+    createChat({
+      webhookUrl: N8N_WEBHOOK_URL,
+      webhookConfig: {
+        method: 'POST',
+        headers: SKIP_NGROK_WARNING ? { 'ngrok-skip-browser-warning': 'true' } : {}
+      },
+      target: '#darak-chat',
+      mode: 'fullscreen',
+      showWelcomeScreen: false,
+      loadPreviousSession: false,
+      initialMessages: [
+        'أهلاً بيك في دارك! قولي المنطقة والميزانية وعدد الغرف اللي بتدور عليها بالعربي أو الإنجليزي.'
+      ],
+      i18n: {
+        en: {
+          title: 'دارك — مستشارك العقاري الذكي',
+          subtitle: 'متصل بقاعدة البيانات الحية عبر n8n',
+          inputPlaceholder: 'اكتب مواصفات شقتك هنا...'
+        }
+      }
+    });
+    offlineBox.style.display = 'none';
+    toolbar.style.display = 'flex';
+    n8nLoaded = true;
+  } catch (err) {
+    toolbar.style.display = 'none';
+    const errBox = document.getElementById('webhook-error-msg');
+    errBox.textContent = '❌ تعذر الاتصال بالرابط. تأكد أن n8n يعمل وأن CORS مفعّل.';
+    errBox.style.display = 'block';
+    openWebhookConfig();
+  }
+}
+</script>
+</body>
+</html>
