@@ -548,10 +548,11 @@ section { padding: 84px 0; }
 }
 
 
+
 /* =========================================================================
-   CREATIVE UPGRADE #2: FAIR PRICE & INSTALLMENT CALCULATOR
+   CREATIVE UPGRADE #2: SMART VIEWING & NEGOTIATION CHECKLIST
    ========================================================================= */
-.calc-stage {
+.checklist-stage {
   background: #FFFFFF;
   border: 1.5px solid #D9E4E1;
   border-radius: 26px;
@@ -559,119 +560,131 @@ section { padding: 84px 0; }
   box-shadow: var(--shadow-lg);
   margin-top: 32px;
 }
-.calc-header {
+.checklist-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   padding-bottom: 14px;
   border-bottom: 1px dashed var(--border);
 }
-.calc-header h3 {
+.checklist-header h3 {
   font-size: 1.3rem;
   font-weight: 900;
   color: var(--emerald);
   margin-bottom: 4px;
 }
-.calc-header p {
+.checklist-header p {
   font-size: 0.92rem;
   color: var(--muted);
 }
-.calc-pill {
+.checklist-badge {
   background: #EEF7F5;
   color: var(--emerald);
   border: 1px solid #C6DFD9;
   padding: 6px 14px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 800;
 }
-.calc-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 26px;
-  align-items: start;
-}
-.calc-inputs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.calc-field {
+.checklist-controls {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
 }
-.calc-field label {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--emerald);
+.checklist-selectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.calc-field input, .calc-field select {
-  width: 100%;
-  padding: 11px 13px;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.92rem;
-  color: var(--ink);
+.chk-pill {
   background: var(--sand);
-  outline: none;
-  transition: border-color 0.2s;
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
-.calc-field input:focus, .calc-field select:focus {
-  border-color: var(--emerald);
-  background: #fff;
-}
-.calc-result-card {
-  background: linear-gradient(145deg, #09332F 0%, #0E4741 100%);
+.chk-pill.active, .chk-pill:hover {
+  background: var(--emerald);
   color: #fff;
-  border-radius: 20px;
-  padding: 22px;
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  border-color: var(--emerald);
 }
-.calc-kpis {
+.checklist-items {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  margin-bottom: 20px;
 }
-.calc-kpi {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
+.chk-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--sand);
+  border: 1px solid #DCE5E2;
   border-radius: 14px;
-  padding: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
-.calc-kpi span {
-  display: block;
-  font-size: 0.78rem;
-  color: #B9D6D1;
-  margin-bottom: 3px;
+.chk-row:hover {
+  border-color: var(--emerald-accent);
+  background: #F3F9F8;
 }
-.calc-kpi b {
-  font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--gold-bright);
+.chk-row input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--emerald);
+  cursor: pointer;
+  flex-shrink: 0;
 }
-.verdict-banner {
-  padding: 11px 14px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  background: rgba(34, 197, 94, 0.16);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: #DCFCE7;
-  line-height: 1.5;
+.chk-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-@media (max-width: 960px) {
-  .calc-grid { grid-template-columns: 1fr; }
+.chk-text b {
+  font-size: 0.9rem;
+  color: var(--emerald);
 }
-@media (max-width: 560px) {
-  .calc-inputs, .calc-kpis { grid-template-columns: 1fr; }
+.chk-text span {
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.chk-row.checked {
+  opacity: 0.65;
+  background: #EDF4F2;
+}
+.chk-row.checked .chk-text b {
+  text-decoration: line-through;
+}
+.checklist-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+.checklist-status {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+@media (max-width: 760px) {
+  .checklist-items { grid-template-columns: 1fr; }
 }
 
 /* Listings Grid */
@@ -1093,88 +1106,37 @@ footer b { color: #fff; }
         </div>
       </div>
 
-      <!-- Creative Upgrade #2: Fair Price & Installment Estimator -->
-      <div class="calc-stage" id="fair-price-calculator">
-        <div class="calc-header">
+
+      <!-- Creative Upgrade #2: Smart Viewing & Negotiation Checklist -->
+      <div class="checklist-stage" id="viewing-checklist">
+        <div class="checklist-header">
           <div>
-            <h3>🧮 حاسبة السعر العادل للمتر والقسط التقديري</h3>
-            <p>أدخل سعر الوحدة ومساحتها والمنطقة عشان تحسب سعر المتر وتقارنه بمتوسط المنطقة وتقدّر القسط الشهري فوراً.</p>
+            <h3>📋 قائمة أسئلة المعاينة والتفاوض الذكية (Viewing Checklist)</h3>
+            <p>اختار نوع العقار ونظام السداد عشان يطلعلك أهم الأسئلة اللي لازم تسألها وقت المعاينة أو التفاوض، مع إمكانية تعليم اللي سألت عنه أو إرسالها لدارك.</p>
           </div>
-          <span class="calc-pill">⚡ حساب فوري تفاعلي</span>
+          <span class="checklist-badge" id="chk-progress-badge">0 / 6 تم التحقق</span>
         </div>
 
-        <div class="calc-grid">
-          <div class="calc-inputs">
-            <div class="calc-field">
-              <label for="calc-area">المنطقة</label>
-              <select id="calc-area" onchange="recalculateUnit()">
-                <option value="Maadi" data-avg="33000">المعادي (متوسط ~33,000 ج.م/م²)</option>
-                <option value="Nasr City" data-avg="24000">مدينة نصر (متوسط ~24,000 ج.م/م²)</option>
-                <option value="New Cairo" data-avg="30500">القاهرة الجديدة (متوسط ~30,500 ج.م/م²)</option>
-                <option value="Heliopolis" data-avg="34500">مصر الجديدة (متوسط ~34,500 ج.م/م²)</option>
-                <option value="Sheikh Zayed" data-avg="31500">الشيخ زايد (متوسط ~31,500 ج.م/م²)</option>
-                <option value="Dokki" data-avg="32500">الدقي (متوسط ~32,500 ج.م/م²)</option>
-              </select>
-            </div>
-
-            <div class="calc-field">
-              <label for="calc-price">سعر الوحدة (ج.م)</label>
-              <input type="number" id="calc-price" value="4450000" min="500000" step="50000" oninput="recalculateUnit()">
-            </div>
-
-            <div class="calc-field">
-              <label for="calc-size">المساحة (م²)</label>
-              <input type="number" id="calc-size" value="135" min="35" max="1500" step="5" oninput="recalculateUnit()">
-            </div>
-
-            <div class="calc-field">
-              <label for="calc-down">المقدم (%)</label>
-              <select id="calc-down" onchange="recalculateUnit()">
-                <option value="100">100% كاش</option>
-                <option value="20">20% مقدم</option>
-                <option value="30" selected>30% مقدم</option>
-                <option value="50">50% مقدم</option>
-              </select>
-            </div>
-
-            <div class="calc-field" style="grid-column: 1 / -1;">
-              <label for="calc-years">مدة التقسيط (بالسنوات — في حال عدم اختيار كاش)</label>
-              <select id="calc-years" onchange="recalculateUnit()">
-                <option value="3">3 سنوات (36 شهراً)</option>
-                <option value="4" selected>4 سنوات (48 شهراً)</option>
-                <option value="5">5 سنوات (60 شهراً)</option>
-                <option value="7">7 سنوات (84 شهراً)</option>
-              </select>
-            </div>
+        <div class="checklist-controls">
+          <div class="checklist-selectors" id="chk-type-pills">
+            <button class="chk-pill active" onclick="setChecklistType('apartment', this)">🏢 شقة سكنية</button>
+            <button class="chk-pill" onclick="setChecklistType('villa', this)">🏡 فيلا / دوبلكس</button>
+            <button class="chk-pill" onclick="setChecklistType('commercial', this)">🏬 إداري / تجاري</button>
           </div>
 
-          <div class="calc-result-card">
-            <div class="calc-kpis">
-              <div class="calc-kpi">
-                <span>سعر المتر للوحدة</span>
-                <b id="res-ppm">32,963 ج.م</b>
-              </div>
-              <div class="calc-kpi">
-                <span>متوسط المنطقة الاسترشادي</span>
-                <b id="res-avg">33,000 ج.م</b>
-              </div>
-              <div class="calc-kpi">
-                <span>المقدم المطلوب</span>
-                <b id="res-down">1,335,000 ج.م</b>
-              </div>
-              <div class="calc-kpi">
-                <span>القسط الشهري التقديري</span>
-                <b id="res-monthly">64,896 ج.م</b>
-              </div>
-            </div>
+          <div class="checklist-selectors" id="chk-plan-pills">
+            <button class="chk-pill active" onclick="setChecklistPlan('cash', this)">💵 كاش</button>
+            <button class="chk-pill" onclick="setChecklistPlan('installments', this)">🗓️ تقسيط</button>
+          </div>
+        </div>
 
-            <div class="verdict-banner" id="res-verdict">
-              📊 السعر قريب جداً من متوسط المنطقة (-0.1%) — تقييم مبدئي متوازن.
-            </div>
+        <div class="checklist-items" id="checklist-items"></div>
 
-            <div>
-              <button class="btn btn-gold" style="width:100%;" onclick="sendCalcToDarak()">💬 ابعت التقييم ده لدارك يكمل تحليل الوحدات</button>
-            </div>
+        <div class="checklist-footer">
+          <span class="checklist-status" id="chk-copy-feedback">جاهز للمعاينة أو المراجعة مع المستشار</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" style="background:#EFECE6;color:var(--ink);padding:0.62rem 1.2rem;font-size:0.88rem;" onclick="copyChecklistText()">📋 نسخ القائمة</button>
+            <button class="btn btn-gold" style="padding:0.62rem 1.2rem;font-size:0.88rem;" onclick="sendChecklistToDarak()">💬 ناقش القائمة مع دارك</button>
           </div>
         </div>
       </div>
@@ -1332,65 +1294,146 @@ function askDarakForDistrict() {
 }
 
 
+
 /* =========================================================================
-   CREATIVE CALCULATOR CONTROLLER
+   CREATIVE VIEWING & NEGOTIATION CHECKLIST CONTROLLER
    ========================================================================= */
-function recalculateUnit() {
-  const areaSelect = document.getElementById('calc-area');
-  const avgPpm = parseFloat(areaSelect.selectedOptions[0].dataset.avg) || 30000;
-  const areaLabel = areaSelect.selectedOptions[0].text.split('(')[0].trim();
-
-  const price = Math.max(0, parseFloat(document.getElementById('calc-price').value) || 0);
-  const size = Math.max(1, parseFloat(document.getElementById('calc-size').value) || 1);
-  const downPct = parseFloat(document.getElementById('calc-down').value) || 100;
-  const years = parseInt(document.getElementById('calc-years').value, 10) || 4;
-
-  const ppm = Math.round(price / size);
-  const downAmount = Math.round((price * downPct) / 100);
-  const remaining = Math.max(0, price - downAmount);
-  const monthly = downPct >= 100 ? 0 : Math.round(remaining / (years * 12));
-
-  const diffPct = ((ppm - avgPpm) / avgPpm) * 100;
-  const roundedDiff = Math.round(diffPct * 10) / 10;
-
-  let verdictText = '';
-  let bannerBg = 'rgba(34, 197, 94, 0.16)';
-  let bannerBorder = 'rgba(34, 197, 94, 0.4)';
-  let bannerColor = '#DCFCE7';
-
-  if (roundedDiff <= -5) {
-    verdictText = `🔥 أقل من متوسط ${areaLabel} بحوالي ${Math.abs(roundedDiff)}% — مؤشر سعري جذاب مقارنة بالمتوسط.`;
-  } else if (roundedDiff >= 10) {
-    verdictText = `⚠️ أعلى من متوسط ${areaLabel} بحوالي +${roundedDiff}% — يُنصح بمقارنة التشطيب والموقع بدقة.`;
-    bannerBg = 'rgba(245, 158, 11, 0.18)';
-    bannerBorder = 'rgba(245, 158, 11, 0.45)';
-    bannerColor = '#FEF3C7';
-  } else {
-    const sign = roundedDiff > 0 ? '+' : '';
-    verdictText = `📊 قريب من متوسط ${areaLabel} (${sign}${roundedDiff}%) — تسعير متوازن في نطاق السوق.`;
+const VIEWING_CHECKLIST_DATA = {
+  apartment: {
+    cash: [
+      { q: 'موقف التسلسل القانوني للملكية والرخصة', tip: 'هل العقد مسجل أو تسلسل ملكية واضح وهل العقار مرخص بالكامل دون مخالفات؟' },
+      { q: 'حصة الأرض والجراج والعدادات', tip: 'هل حصة الأرض منصوص عليها، وهل عدادات الكهرباء والمياه والغاز مستقلة وبدون متأخرات؟' },
+      { q: 'اتحاد الملاك ومصاريف الصيانة', tip: 'ما قيمة المصروفات الدورية للأسانسير والنظافة والأمن وهل توجد مستحقات متأخرة؟' },
+      { q: 'حالة الواجهة والسباكة والعزل', tip: 'هل توجد آثار رطوبة أو تسريبات في الحمامات والمطبخ أو السقف والواجهة؟' },
+      { q: 'الضوضاء والتهوية والاتجاه', tip: 'كيف مستوى الإضاءة الطبيعية والتهوية والهدوء في أوقات الذروة والليل؟' },
+      { q: 'القرب الفعلي من المواصلات والخدمات', tip: 'كم يستغرق الوصول الفعلي لأقرب محطة مترو أو محور رئيسي ومدارس وخدمات؟' }
+    ],
+    installments: [
+      { q: 'جدول الأقساط وتواريخ الاستحقاق', tip: 'ما قيمة المقدم والدفعات السنوية أو دفعات الاستلام وهل الأقساط شهرية أم ربع سنوية؟' },
+      { q: 'غرامة التأخير وشروط السداد المعجل', tip: 'ما نسبة غرامة التأخير في حال تعثر قسط وهل يوجد خصم عند السداد المبكر؟' },
+      { q: 'موعد الاستلام الفعلي وحالة التسليم', tip: 'متى يتم الاستلام الفعلي وهل التسليم على الطوب أم محارة أم تشطيب كامل؟' },
+      { q: 'وديعة أو مصاريف الصيانة عند الاستلام', tip: 'كم تبلغ وديعة أو رسوم الصيانة والعدادات عند الاستلام وهل هي منفصلة عن سعر الوحدة؟' },
+      { q: 'ملاءة المطور وسجل التسليمات السابقة', tip: 'هل للمطور أو البائع سابقة تسليمات ملتزمة في نفس المنطقة أو مشاريع سابقة؟' },
+      { q: 'حصة الأرض وعدادات المرافق', tip: 'ما موقف حصة الأرض وتركيب العدادات الرسمية أثناء فترة التقسيط؟' }
+    ]
+  },
+  villa: {
+    cash: [
+      { q: 'نسبة البناء والردود والرخصة الكاملة', tip: 'هل البناء مطابق للرخصة ونسب البناء المسموحة في الحي أو الكمبوند؟' },
+      { q: 'حالة السطح والعزل الحراري والمائي', tip: 'هل السطح والحديقة معزولان جيداً ولا توجد أي تسريبات مياه أو تشققات إنشائية؟' },
+      { q: 'أمن الكمبوند أو الشارع ومداخل السيارات', tip: 'ما مستوى الأمان وسهولة دخول السيارات والجراج الخاص والمداخل؟' },
+      { q: 'الخصوصية والإطلالة والاتجاهات', tip: 'هل الوحدة مكشوفة للجيران أم توفر خصوصية جيدة وإطلالة مريحة؟' },
+      { q: 'الخدمات والمرافق الأساسية والضغط', tip: 'ما كفاءة ضغط المياه والكهرباء والصرف والخدمات المحيطة؟' },
+      { q: 'التكاليف السنوية للصيانة والجمعيات', tip: 'ما الرسوم السنوية للكمبوند أو الحي وهل هناك أي التزامات غير مسددة؟' }
+    ],
+    installments: [
+      { q: 'خطة السداد والدفعات المرحلية', tip: 'كيف تتوزع الأقساط والدفعات حتى الاستلام وبعده؟' },
+      { q: 'مواصفات التشطيب والحديقة والروف', tip: 'ما تفاصيل التشطيب وهل تشمل الحديقة أو السطح أو حمام السباحة إن وجد؟' },
+      { q: 'الجدول الزمني للتسليم والتعويضات', tip: 'ما تاريخ الاستلام المحدد وما آلية التعامل في حال تأخر التسليم؟' },
+      { q: 'مصاريف الصيانة والخدمات المستقبلية', tip: 'كم تبلغ رسوم الصيانة والخدمات السنوية المتوقعة بعد الاستلام؟' },
+      { q: 'شروط التنازل أو نقل الملكية', tip: 'هل يحق للمشتري التنازل للغير وما الرسوم أو الشروط المرتبطة بذلك؟' },
+      { q: 'التراخيص والملكية القانونية للقطعة', tip: 'ما موقف ملكية الأرض والتراخيص الإنشائية للمشروع؟' }
+    ]
+  },
+  commercial: {
+    cash: [
+      { q: 'الترخيص التجاري أو الإداري للنشاط', tip: 'هل الوحدة مرخصة إدارياً أو تجارياً وهل النشاط المطلوب مسموح به قانونياً في الموقع؟' },
+      { q: 'كثافة الحركة والظهور والوصول للعملاء', tip: 'ما مستوى حركة المرور والمارة وسهولة وصول العملاء وانتظار السيارات؟' },
+      { q: 'القدرة الكهربائية والتكييف والبنية التحتية', tip: 'هل الأحمال الكهربائية ومسارات التكييف والإنترنت والسباكة تناسب طبيعة النشاط؟' },
+      { q: 'الواجهة واللافتات والمداخل', tip: 'ما مساحة الواجهة وهل يُسمح بوضع لافتة واضحة ومدخل مناسب؟' },
+      { q: 'العقود والملكية وخلو الموانع', tip: 'هل الملكية خالية من أي نزاعات أو رهون أو عقود إيجار سارية؟' },
+      { q: 'مصاريف التشغيل والخدمات المشتركة', tip: 'ما قيمة مصاريف التشغيل والأمن والنظافة والخدمات الدورية؟' }
+    ],
+    installments: [
+      { q: 'هيكل السداد والمقدم والأقساط', tip: 'ما قيمة المقدم ونظام الأقساط وهل تتوافق مع التدفقات النقدية للنشاط؟' },
+      { q: 'فترة السماح أو التجهيز قبل التشغيل', tip: 'هل توجد فترة سماح أو تجهيز للتشطيب والترخيص قبل بدء الأقساط أو التشغيل؟' },
+      { q: 'شروط الاستلام والمواصفات الفنية', tip: 'ما مستوى التسليم الفني وهل يشمل التكييف المركزي أو المصاعد أو الواجهات؟' },
+      { q: 'رسوم الصيانة والإدارة التشغيلية', tip: 'ما رسوم الإدارة والصيانة السنوية وكيف تُحتسب؟' },
+      { q: 'شروط التأخير أو إعادة الجدولة', tip: 'ما الضوابط التعاقدية في حال حدوث تأخير أو تعديل في السداد؟' },
+      { q: 'الملاءة القانونية والتشغيلية للبائع/المطور', tip: 'ما سجل البائع أو المطور في تسليم الوحدات الإدارية أو التجارية؟' }
+    ]
   }
+};
 
-  document.getElementById('res-ppm').textContent = ppm.toLocaleString('en-US') + ' ج.م';
-  document.getElementById('res-avg').textContent = avgPpm.toLocaleString('en-US') + ' ج.م';
-  document.getElementById('res-down').textContent = downAmount.toLocaleString('en-US') + ' ج.م';
-  document.getElementById('res-monthly').textContent = downPct >= 100 ? 'كاش (بدون أقساط)' : monthly.toLocaleString('en-US') + ' ج.م';
+let currentChkType = 'apartment';
+let currentChkPlan = 'cash';
+let checkedMap = {};
 
-  const vBanner = document.getElementById('res-verdict');
-  vBanner.textContent = verdictText;
-  vBanner.style.background = bannerBg;
-  vBanner.style.borderColor = bannerBorder;
-  vBanner.style.color = bannerColor;
+function renderChecklist() {
+  const container = document.getElementById('checklist-items');
+  if (!container) return;
+  const list = (VIEWING_CHECKLIST_DATA[currentChkType] && VIEWING_CHECKLIST_DATA[currentChkType][currentChkPlan]) || [];
+
+  container.innerHTML = list.map((item, idx) => {
+    const key = `${currentChkType}_${currentChkPlan}_${idx}`;
+    const isChecked = !!checkedMap[key];
+    return `
+      <label class="chk-row ${isChecked ? 'checked' : ''}">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${key}', this.checked)">
+        <div class="chk-text">
+          <b>${idx + 1}. ${item.q}</b>
+          <span>${item.tip}</span>
+        </div>
+      </label>
+    `;
+  }).join('');
+
+  updateChecklistBadge(list.length);
 }
 
-function sendCalcToDarak() {
-  const areaSelect = document.getElementById('calc-area');
-  const areaLabel = areaSelect.selectedOptions[0].text.split('(')[0].trim();
-  const price = Number(document.getElementById('calc-price').value || 0).toLocaleString('en-US');
-  const size = document.getElementById('calc-size').value || 0;
-  sendQuickPrompt(`عايز وحدات في ${areaLabel} بمساحة حوالي ${size} م² وميزانية ${price} ج.م وهل السعر عادل؟`);
+function toggleChecklistItem(key, isChecked) {
+  checkedMap[key] = isChecked;
+  renderChecklist();
 }
 
-recalculateUnit();
+function updateChecklistBadge(total) {
+  const prefix = `${currentChkType}_${currentChkPlan}_`;
+  const doneCount = Object.keys(checkedMap).filter(k => k.startsWith(prefix) && checkedMap[k]).length;
+  const badge = document.getElementById('chk-progress-badge');
+  if (badge) badge.textContent = `${doneCount} / ${total} تم التحقق`;
+}
+
+function setChecklistType(type, btnEl) {
+  currentChkType = type;
+  document.querySelectorAll('#chk-type-pills .chk-pill').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderChecklist();
+}
+
+function setChecklistPlan(plan, btnEl) {
+  currentChkPlan = plan;
+  document.querySelectorAll('#chk-plan-pills .chk-pill').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderChecklist();
+}
+
+function getFormattedChecklistText() {
+  const typeNames = { apartment: 'شقة سكنية', villa: 'فيلا / دوبلكس', commercial: 'إداري / تجاري' };
+  const planNames = { cash: 'كاش', installments: 'تقسيط' };
+  const list = (VIEWING_CHECKLIST_DATA[currentChkType] && VIEWING_CHECKLIST_DATA[currentChkType][currentChkPlan]) || [];
+  const header = `قائمة أسئلة المعاينة والتفاوض (${typeNames[currentChkType]} - ${planNames[currentChkPlan]}):`;
+  const lines = list.map((item, i) => `${i + 1}) ${item.q}: ${item.tip}`);
+  return [header, ...lines].join('\n');
+}
+
+async function copyChecklistText() {
+  const text = getFormattedChecklistText();
+  const feedback = document.getElementById('chk-copy-feedback');
+  try {
+    await navigator.clipboard.writeText(text);
+    if (feedback) feedback.textContent = '✅ تم نسخ قائمة الأسئلة إلى الحافظة';
+  } catch (e) {
+    if (feedback) feedback.textContent = '📋 القائمة جاهزة — يمكنك تحديدها أو إرسالها مباشرة لدارك';
+  }
+}
+
+function sendChecklistToDarak() {
+  const typeNames = { apartment: 'شقة سكنية', villa: 'فيلا أو دوبلكس', commercial: 'وحدة إدارية أو تجارية' };
+  const planNames = { cash: 'كاش', installments: 'تقسيط' };
+  sendQuickPrompt(`عايز أراجع أهم نقاط المعاينة والتفاوض لـ ${typeNames[currentChkType]} بنظام ${planNames[currentChkPlan]}`);
+}
+
+renderChecklist();
 
 /* =========================================================================
    1. CONFIGURATION: ضع رابط الـ n8n Production Webhook هنا عند النشر الحي
@@ -1686,3 +1729,4 @@ async function initLiveN8nChat() {
 </script>
 </body>
 </html>
+```[cite: 11]
